@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which hours and doctors lose the most slots</title>
+<style>
+  :root { --ink:#15171c; --muted:#5b6270; --line:#e3e1da; --paper:#fbfaf7; --card:#fff; --bad:#8a3b2a; --good:#1f4d3d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-feature-settings:"kern" 1,"tnum" 1; }
+  main { max-width:1000px; margin:0 auto; padding:40px 24px 72px; }
+  header.top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px;
+    border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:26px; }
+  h1 { font:600 27px/1.2 ui-serif,Georgia,"Times New Roman",serif; margin:0; letter-spacing:-0.01em; }
+  .stamp { color:var(--muted); font-size:13px; }
+  .tally { display:flex; gap:30px; flex-wrap:wrap; margin:0 0 26px; padding:0; list-style:none; }
+  .tally li { color:var(--muted); font-size:13px; }
+  .tally b { display:block; font-size:27px; color:var(--ink); font-variant-numeric:tabular-nums; }
+  section { background:var(--card); border:1px solid var(--line); padding:22px; margin-bottom:22px; }
+  h2 { font:600 13px/1.4 ui-sans-serif,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted); margin:0 0 14px; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:7px 8px 7px 0; border-bottom:1px solid var(--line); }
+  th[scope=row] { font-weight:500; color:var(--ink); }
+  td.n { font-variant-numeric:tabular-nums; width:74px; }
+  .bar { display:block; height:9px; background:#c9d3cd; }
+  @media (max-width:600px) { th:last-child, td:last-child { display:none; } }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  tr.worst th, tr.worst td { color:var(--bad); font-weight:600; }
+  tr.worst .bar { background:var(--bad); }
+  .find { border-left:3px solid var(--ink); padding:2px 0 2px 14px; margin:18px 0 0; }
+  .find b { font-size:19px; }
+  .note { color:var(--muted); font-size:13px; margin-top:14px; }
+  footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Which hours and doctors lose the most slots</h1>
+    <span class="stamp">8 weeks &middot; 5,204 appointments &middot; seeded demo data</span>
+  </header>
+
+  <ul class="tally">
+    <li><b>5,204</b> appointments</li>
+    <li><b>676</b> missed</li>
+    <li><b>13.0%</b> overall miss rate</li>
+    <li><b>14:00</b> the worst hour</li>
+  </ul>
+
+  <section aria-labelledby="h-hours">
+    <h2 id="h-hours">By hour of day</h2>
+    <table>
+      <thead><tr><th scope="col">Hour</th><th scope="col" class="n">Slots</th><th scope="col" class="n">Missed</th><th scope="col" class="n">Rate</th><th scope="col"><span class="sr">Share of the highest rate</span></th></tr></thead>
+      <tbody><tr class=""><th scope="row">09:00</th><td class="n">583</td><td class="n">77</td><td class="n">13.2%</td><td><span class="bar" style="width:67%"></span></td></tr>
+<tr class=""><th scope="row">10:00</th><td class="n">578</td><td class="n">67</td><td class="n">11.6%</td><td><span class="bar" style="width:58%"></span></td></tr>
+<tr class=""><th scope="row">11:00</th><td class="n">573</td><td class="n">60</td><td class="n">10.5%</td><td><span class="bar" style="width:53%"></span></td></tr>
+<tr class=""><th scope="row">12:00</th><td class="n">579</td><td class="n">69</td><td class="n">11.9%</td><td><span class="bar" style="width:60%"></span></td></tr>
+<tr class=""><th scope="row">13:00</th><td class="n">585</td><td class="n">82</td><td class="n">14.0%</td><td><span class="bar" style="width:71%"></span></td></tr>
+<tr class="worst"><th scope="row">14:00</th><td class="n">574</td><td class="n">114</td><td class="n">19.9%</td><td><span class="bar" style="width:100%"></span></td></tr>
+<tr class=""><th scope="row">15:00</th><td class="n">582</td><td class="n">90</td><td class="n">15.5%</td><td><span class="bar" style="width:78%"></span></td></tr>
+<tr class=""><th scope="row">16:00</th><td class="n">575</td><td class="n">64</td><td class="n">11.1%</td><td><span class="bar" style="width:56%"></span></td></tr>
+<tr class=""><th scope="row">17:00</th><td class="n">575</td><td class="n">53</td><td class="n">9.2%</td><td><span class="bar" style="width:46%"></span></td></tr></tbody>
+    </table>
+    <p class="find"><b>14:00 loses 19.9% of its slots.</b>
+      Moving that hour to the clinic's own median (11.9%) would recover about 46 appointments across the eight weeks,
+      and to the overall average (13.0%) about 39. That is 5.8 a week, from one hour of the day.</p>
+  </section>
+
+  <section aria-labelledby="h-docs">
+    <h2 id="h-docs">By doctor</h2>
+    <table>
+      <thead><tr><th scope="col">Doctor</th><th scope="col" class="n">Slots</th><th scope="col" class="n">Missed</th><th scope="col" class="n">Rate</th><th scope="col"><span class="sr">Share of the highest rate</span></th></tr></thead>
+      <tbody><tr class="worst"><th scope="row">Dr B - general</th><td class="n">1298</td><td class="n">287</td><td class="n">22.1%</td><td><span class="bar" style="width:100%"></span></td></tr>
+<tr class=""><th scope="row">Dr D - dermatology</th><td class="n">1315</td><td class="n">158</td><td class="n">12.0%</td><td><span class="bar" style="width:54%"></span></td></tr>
+<tr class=""><th scope="row">Dr A - ortho</th><td class="n">1302</td><td class="n">119</td><td class="n">9.1%</td><td><span class="bar" style="width:41%"></span></td></tr>
+<tr class=""><th scope="row">Dr C - paediatrics</th><td class="n">1289</td><td class="n">112</td><td class="n">8.7%</td><td><span class="bar" style="width:39%"></span></td></tr></tbody>
+    </table>
+    <p class="find"><b>Dr B - general loses 22.1% against 8.7% for Dr C - paediatrics.</b>
+      Before blaming the doctor, the confound is checked: Dr B - general has 11 percent of their slots in the 14:00 hour,
+      and outside that hour their rate is still 20.8% - so the gap is not just the hour. Dr C - paediatrics outside the worst hour runs at 7.6%.</p>
+  </section>
+
+  <section aria-labelledby="h-days">
+    <h2 id="h-days">By weekday</h2>
+    <table>
+      <thead><tr><th scope="col">Day</th><th scope="col" class="n">Slots</th><th scope="col" class="n">Rate</th></tr></thead>
+      <tbody><tr><th scope="row">Mon</th><td class="n">888</td><td class="n">16.4%</td></tr>
+<tr><th scope="row">Tue</th><td class="n">869</td><td class="n">13.1%</td></tr>
+<tr><th scope="row">Wed</th><td class="n">866</td><td class="n">11.2%</td></tr>
+<tr><th scope="row">Thu</th><td class="n">879</td><td class="n">15.1%</td></tr>
+<tr><th scope="row">Fri</th><td class="n">863</td><td class="n">11.4%</td></tr>
+<tr><th scope="row">Sat</th><td class="n">839</td><td class="n">10.5%</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    The data in this page is seeded for the demo, not a real clinic's export: the method is the deliverable, and it runs unchanged on a real export of the same five columns.
+    Published comparison: ClinicOne, vendor-published, reports hour-of-day miss rates from 11 percent to 31 percent over 80,000+ appointments (clinicone.app/ar/blog/mena-clinic-no-show-reduction, read 16 Dec 2026). This page recomputes the same shape on its own file and does not claim to reproduce their number.
+  </footer>
+</main>
+</body>
+</html>

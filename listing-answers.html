@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina Heights 1204 — answers from the listing</title>
+<style>
+  :root {
+    --ink: #16181d; --muted: #5c6270; --line: #e2e0da; --paper: #fbfaf7;
+    --card: #ffffff; --accent: #1f4d3d; --refuse: #8a3b2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "kern" 1, "tnum" 1;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 72px; }
+  header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+                border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 28px; }
+  h1 { font: 600 27px/1.2 ui-serif, Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -0.01em; }
+  .stamp { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  section { background: var(--card); border: 1px solid var(--line); padding: 22px; }
+  h2 { font: 600 13px/1.4 ui-sans-serif, system-ui, sans-serif; text-transform: uppercase;
+        letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th[scope=row] { font-weight: 500; color: var(--muted); width: 42%; }
+  td { font-variant-numeric: tabular-nums; }
+  .ask { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  button.q { font: inherit; font-size: 14px; padding: 8px 11px; background: #fff; color: var(--ink);
+              border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+  button.q:hover { border-color: var(--ink); }
+  .answer { border-top: 2px solid var(--ink); padding-top: 14px; min-height: 92px; }
+  .answer .label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .answer .value { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .answer.refused .value { color: var(--refuse); }
+  .answer .from { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f2f1ec; padding: 1px 5px; }
+  .proof { margin-top: 34px; }
+  .proof table { font-size: 14px; table-layout: fixed; }
+  .proof col.c1 { width: 24%; } .proof col.c2 { width: 11%; } .proof col.c3 { width: 17%; }
+  .proof col.c4 { width: 19%; } .proof col.c5 { width: 29%; }
+  .proof td:nth-child(3) { white-space: nowrap; }
+  .proof td, .proof th { padding: 9px 10px 9px 0; }
+  .proof tr.refused td:nth-child(2) { color: var(--refuse); font-weight: 600; }
+  .proof tr.answered td:nth-child(2) { color: var(--accent); font-weight: 600; }
+  .tally { display: flex; gap: 26px; margin: 0 0 18px; padding: 0; list-style: none; flex-wrap: wrap; }
+  .tally li { font-size: 14px; color: var(--muted); display: flex; align-items: baseline; gap: 8px; }
+  .tally li b { margin: 0; }
+  .tally b { font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  footer { margin-top: 34px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Marina Heights 1204 — the listing answers for itself</h1>
+    <span class="stamp">Listing read 2026-12-24 · every answer cites its field</span>
+  </header>
+
+  <div class="grid">
+    <section aria-labelledby="facts">
+      <h2 id="facts">What the listing says</h2>
+      <table>
+        <tr><th scope="row">Unit</th><td>2 bed · 2 bath · 1,180 sq ft</td></tr>
+<tr><th scope="row">Building</th><td>Marina Heights, Dubai Marina</td></tr>
+<tr><th scope="row">Rent</th><td>AED 92,000 a year</td></tr>
+<tr><th scope="row">Payment</th><td>4 cheques</td></tr>
+<tr><th scope="row">Deposit</th><td>AED 4,600</td></tr>
+<tr><th scope="row">Furnished</th><td>No</td></tr>
+<tr><th scope="row">Available from</th><td>2027-01-15</td></tr>
+<tr><th scope="row">Ejari</th><td>Registered</td></tr>
+<tr><th scope="row">Chiller</th><td>Included</td></tr>
+<tr><th scope="row">Parking</th><td>1 space</td></tr>
+      </table>
+      <p class="stamp" style="margin:14px 0 0">Pets policy and notice period are not in this file. That is the point of the page.</p>
+    </section>
+
+    <section aria-labelledby="ask">
+      <h2 id="ask">Ask the listing</h2>
+      <div class="ask" id="ask-buttons"></div>
+      <div class="answer" id="answer" aria-live="polite">
+        <div class="label">Pick a question</div>
+        <div class="value">Nothing asked yet</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="proof" aria-labelledby="proofh">
+    <h2 id="proofh">What this proves</h2>
+    <ul class="tally">
+      <li><b>8</b> answered from a field</li>
+      <li><b>2</b> refused, not guessed</li>
+      <li><b>0</b> invented numbers</li>
+    </ul>
+    <table>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+      <thead><tr><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Answer given</th><th scope="col">Field</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr class="answered"><td>What is the rent?</td><td>answered</td><td>AED 92,000 a year</td><td><code>annual_rent_aed</code></td><td>quoted per year, as the listing states it</td></tr>
+<tr class="answered"><td>How is it paid?</td><td>answered</td><td>4 cheques</td><td><code>cheques</code></td><td>each cheque is the yearly rent divided by the number of cheques</td></tr>
+<tr class="answered"><td>Is it registered with Ejari?</td><td>answered</td><td>Yes, registered</td><td><code>ejari_registered</code></td><td>the listing carries the registration flag</td></tr>
+<tr class="answered"><td>When can I move in?</td><td>answered</td><td>2027-01-15</td><td><code>available_from</code></td><td>the date the unit is free</td></tr>
+<tr class="answered"><td>Is it furnished?</td><td>answered</td><td>No, unfurnished</td><td><code>furnished</code></td><td></td></tr>
+<tr class="answered"><td>What is the deposit?</td><td>answered</td><td>AED 4,600</td><td><code>deposit_aed</code></td><td>held against the tenancy</td></tr>
+<tr class="answered"><td>Is the chiller included?</td><td>answered</td><td>Yes, included</td><td><code>chiller_included</code></td><td></td></tr>
+<tr class="answered"><td>Is there parking?</td><td>answered</td><td>1 space</td><td><code>parking_spaces</code></td><td></td></tr>
+<tr class="refused"><td>Can I keep a cat or dog?</td><td>refused</td><td>Not in this listing.</td><td><code>pets_allowed</code></td><td>the file has no value for pets_allowed, so the desk answers this one. Nothing is guessed.</td></tr>
+<tr class="refused"><td>What is the notice period?</td><td>refused</td><td>Not in this listing.</td><td><code>notice_period_days</code></td><td>the file has no value for notice_period_days, so the desk answers this one. Nothing is guessed.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    One JSON file in, one page out. A field that is empty is refused in the page, never filled in by a model.
+    The per-cheque figure is the only computed number, and it says so. Built 24 Dec 2026.
+  </footer>
+</main>
+
+<script>
+const L = {"id": "MH-1204", "building": "Marina Heights", "area": "Dubai Marina", "unit": "1204", "bedrooms": 2, "bathrooms": 2, "size_sqft": 1180, "annual_rent_aed": 92000, "cheques": 4, "deposit_aed": 4600, "furnished": false, "available_from": "2027-01-15", "ejari_registered": true, "chiller_included": true, "parking_spaces": 1, "pets_allowed": null, "notice_period_days": null, "agent_name": "Leasing desk", "agent_phone": "+971 4 000 0000", "read_date": "2026-12-24"};
+const RULES = [["What is the rent?", ["rent", "price", "cost", "how much"], "annual_rent_aed", "quoted per year, as the listing states it"], ["How is it paid?", ["cheque", "payment", "pay", "paid"], "cheques", "each cheque is the yearly rent divided by the number of cheques"], ["Is it registered with Ejari?", ["ejari", "regist", "registered", "permit"], "ejari_registered", "the listing carries the registration flag"], ["When can I move in?", ["move", "available", "handover", "from"], "available_from", "the date the unit is free"], ["Is it furnished?", ["furnish", "furniture"], "furnished", ""], ["What is the deposit?", ["deposit", "security"], "deposit_aed", "held against the tenancy"], ["Is the chiller included?", ["chiller", "ac", "cooling"], "chiller_included", ""], ["Is there parking?", ["parking", "car"], "parking_spaces", ""], ["Can I keep a cat or dog?", ["pet", "cat", "dog", "animal"], "pets_allowed", ""], ["What is the notice period?", ["notice", "leave", "terminate", "exit"], "notice_period_days", ""]];
+const money = n => "AED " + n.toLocaleString("en-US", {maximumFractionDigits: 0});
+
+function answer(q) {
+  const s = q.toLowerCase();
+  for (const [label, keys, field, note] of RULES) {
+    if (keys.some(k => s.includes(k))) {
+      const v = L[field];
+      if (v === null || v === undefined) {
+        return {state: "refused", field, text: "Not in this listing.",
+                 detail: "the file has no value for " + field + ", so the desk answers this one. Nothing is guessed."};
+      }
+      const fmt = {
+        annual_rent_aed: x => money(x) + " a year",
+        cheques: x => x + " cheques",
+        ejari_registered: x => x ? "Yes, registered" : "No, not registered",
+        available_from: x => x,
+        furnished: x => x ? "Yes, furnished" : "No, unfurnished",
+        deposit_aed: x => money(x),
+        chiller_included: x => x ? "Yes, included" : "No, billed separately",
+        parking_spaces: x => x + (x === 1 ? " space" : " spaces"),
+        pets_allowed: x => x ? "Yes" : "No",
+        notice_period_days: x => x + " days"
+      }[field];
+      let out = {state: "answered", field, text: fmt(v), detail: note};
+      if (field === "cheques") out.computed = "one cheque is " + money(L.annual_rent_aed / L.cheques);
+      return out;
+    }
+  }
+  return {state: "refused", field: null, text: "Not in this listing.",
+           detail: "no field matches that question, so it goes to the desk."};
+}
+
+const btnBox = document.getElementById("ask-buttons");
+const answerBox = document.getElementById("answer");
+const QUESTIONS = ["What is the rent?", "How is it paid?", "Is it registered with Ejari?", "When can I move in?", "Is it furnished?", "What is the deposit?", "Is the chiller included?", "Is there parking?", "Can I keep a cat or dog?", "What is the notice period?"];
+
+function show(q) {
+  const a = answer(q);
+  answerBox.className = "answer " + a.state;
+  answerBox.innerHTML =
+    '<div class="label">' + q.replace(/</g, "&lt;") + '</div>' +
+    '<div class="value">' + a.text.replace(/</g, "&lt;") + '</div>' +
+    '<div class="from">' + (a.field ? 'field <code>' + a.field + '</code> · ' : '') + a.detail.replace(/</g, "&lt;") + '</div>' +
+    (a.computed ? '<div class="from">' + a.computed + '</div>' : '');
+}
+
+QUESTIONS.forEach(q => {
+  const b = document.createElement("button");
+  b.className = "q"; b.type = "button"; b.textContent = q;
+  b.addEventListener("click", () => show(q));
+  btnBox.appendChild(b);
+});
+</script>
+</body>
+</html>

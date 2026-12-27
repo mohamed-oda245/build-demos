@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من مكالمة إلى حجز — ديمو</title>
+<style>
+:root{--bg:#0b0f14;--card:#121a23;--ink:#e8eef5;--muted:#9fb0c0;--line:#23303d;--ok:#25d366;--no:#e5534b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.5rem;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 6px}
+.demo{display:inline-block;background:#3a2a00;color:#ffd76a;border:1px solid #6b5300;border-radius:999px;padding:2px 12px;font-size:.85rem;margin:10px 0 22px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 8px;margin:0 0 18px}
+.case h2{font-size:1rem;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st{font-size:.8rem;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
+.st-booked{color:#0b0f14;background:var(--ok);border-color:var(--ok);font-weight:700}
+.st-refused_slot_unavailable,.st-refused_service_not_offered,.st-refused_cannot_parse,.st-refused_missing_field{color:#ffb4ae;border-color:#5b2b28;background:#2a1513}
+.tr{background:#0e1620;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;margin:0 0 10px}
+caption{text-align:right;color:var(--muted);font-size:.85rem;padding-bottom:6px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px 8px;font-size:.95rem}
+th{color:var(--muted);font-weight:600;width:32%}
+.why{margin:6px 0 10px}
+.ref{margin:0 0 10px;color:var(--ok);font-size:1.05rem}
+.ev{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+code{background:#0e1620;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+ul{margin:4px 0 10px;padding-inline-start:20px}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>من مكالمة إلى حجز</h1>
+  <p class="lede">نص مكالمة داخل، والحجز خارج — أو رفض بالسبب، من غير ميعاد مخترع.</p>
+  <p class="demo">ديمو · المواعيد والأسماء والأرقام كلها وهمية · مفيش تليفون حقيقي متوصل</p>
+  <p class="lede">تم الحجز: 2 · الميعاد مش موجود: 1 · الخدمة مش موجودة: 2 · ناقص بيانات: 3</p>
+  
+    <section class="case">
+      <h2>T1 · <span class="st st-booked">تم الحجز</span></h2>
+      <p class="tr" dir="rtl" lang="ar">ألو، مساء الخير. عايز أحجز كشف بكرة الساعة 2 الضهر في فرع التجمع. اسمي أحمد محمود، ورقمي 01000000000.</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>كشف واستشارة</td></tr>
+          <tr><th scope="row">الفرع</th><td>فرع التجمع الخامس</td></tr>
+          <tr><th scope="row">اليوم</th><td>2026-12-23</td></tr>
+          <tr><th scope="row">الساعة</th><td>14:00</td></tr>
+          <tr><th scope="row">الاسم</th><td>أحمد محمود</td></tr>
+          <tr><th scope="row">الموبايل</th><td>01000000000</td></tr>
+        </tbody>
+      </table>
+      <p class="why">الميعاد ده موجود وفاضي: كشف واستشارة الساعة 14:00 يوم 2026-12-23.</p>
+      <p class='ref'>رقم الحجز: <b>TB-1018</b></p>
+      
+      <p class="ev"><span>الدليل من النص:</span> <code>كشف</code> · <code>التجمع</code> · <code>بكرة</code> · <code>2</code> · <code>اسمي أحمد محمود،</code> · <code>01000000000</code></p>
+    </section>
+    <section class="case">
+      <h2>T2 · <span class="st st-refused_slot_unavailable">الميعاد مش موجود</span></h2>
+      <p class="tr" dir="rtl" lang="ar">عايز ميعاد تنظيف في فرع التجمع يوم الجمعة الجاية الساعة 3 العصر.</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>تنظيف</td></tr>
+          <tr><th scope="row">الفرع</th><td>فرع التجمع الخامس</td></tr>
+          <tr><th scope="row">اليوم</th><td>2026-12-25</td></tr>
+          <tr><th scope="row">الساعة</th><td>15:00</td></tr>
+          <tr><th scope="row">الاسم</th><td>—</td></tr>
+          <tr><th scope="row">الموبايل</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="why">الميعاد ده مش موجود في الأجندة (العيادة مقفولة أو مفيش مواعيد بالساعة دي). مفيش حجز اتكتب، وأقرب مواعيد فاضية تحت.</p>
+      
+      <h3>أقرب مواعيد فاضية</h3><ul><li>2026-12-22 · 12:00 · فرع التجمع الخامس</li><li>2026-12-22 · 13:00 · فرع التجمع الخامس</li><li>2026-12-22 · 16:00 · فرع التجمع الخامس</li></ul>
+      <p class="ev"><span>الدليل من النص:</span> <code>تنظيف</code> · <code>التجمع</code> · <code>الجمعة</code> · <code>3</code></p>
+    </section>
+    <section class="case">
+      <h2>T3 · <span class="st st-refused_service_not_offered">الخدمة مش موجودة</span></h2>
+      <p class="tr" dir="rtl" lang="ar">عندكم تقويم أسنان؟</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>—</td></tr>
+          <tr><th scope="row">الفرع</th><td>—</td></tr>
+          <tr><th scope="row">اليوم</th><td>—</td></tr>
+          <tr><th scope="row">الساعة</th><td>—</td></tr>
+          <tr><th scope="row">الاسم</th><td>—</td></tr>
+          <tr><th scope="row">الموبايل</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="why">العيادة مش بتقدم تقويم في الديمو ده، فمفيش حجز اتكتب.</p>
+      
+      
+      <p class="ev"><span>الدليل من النص:</span> —</p>
+    </section>
+    <section class="case">
+      <h2>T4 · <span class="st st-refused_missing_field">ناقص بيانات</span></h2>
+      <p class="tr" dir="rtl" lang="ar">عايز كشف بكرة الصبح في فرع المهندسين.</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>كشف واستشارة</td></tr>
+          <tr><th scope="row">الفرع</th><td>فرع المهندسين</td></tr>
+          <tr><th scope="row">اليوم</th><td>2026-12-23</td></tr>
+          <tr><th scope="row">الساعة</th><td>—</td></tr>
+          <tr><th scope="row">الاسم</th><td>—</td></tr>
+          <tr><th scope="row">الموبايل</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="why">النص مش بيقول الساعة، فمفيش حجز اتكتب ومفيش ميعاد اتخترع.</p>
+      
+      
+      <p class="ev"><span>الدليل من النص:</span> <code>كشف</code> · <code>Mohandessin</code> · <code>بكرة</code></p>
+    </section>
+    <section class="case">
+      <h2>T5 · <span class="st st-booked">تم الحجز</span></h2>
+      <p class="tr" dir="ltr" lang="en">Hi, I&#x27;d like to book a cleaning tomorrow at 4 pm at the Mohandessin branch please. Name Sara Fouda, phone 01223334455.</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>تنظيف</td></tr>
+          <tr><th scope="row">الفرع</th><td>فرع المهندسين</td></tr>
+          <tr><th scope="row">اليوم</th><td>2026-12-23</td></tr>
+          <tr><th scope="row">الساعة</th><td>16:00</td></tr>
+          <tr><th scope="row">الاسم</th><td>Sara Fouda</td></tr>
+          <tr><th scope="row">الموبايل</th><td>01223334455</td></tr>
+        </tbody>
+      </table>
+      <p class="why">الميعاد ده موجود وفاضي: تنظيف الساعة 16:00 يوم 2026-12-23.</p>
+      <p class='ref'>رقم الحجز: <b>TB-1114</b></p>
+      
+      <p class="ev"><span>الدليل من النص:</span> <code>cleaning</code> · <code>Mohandessin</code> · <code>tomorrow</code> · <code>4</code> · <code>Name Sara Fouda,</code> · <code>01223334455</code> · <code>phone 01223334455</code></p>
+    </section>
+    <section class="case">
+      <h2>T6 · <span class="st st-refused_service_not_offered">الخدمة مش موجودة</span></h2>
+      <p class="tr" dir="ltr" lang="en">Do you do veneers?</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>—</td></tr>
+          <tr><th scope="row">الفرع</th><td>—</td></tr>
+          <tr><th scope="row">اليوم</th><td>—</td></tr>
+          <tr><th scope="row">الساعة</th><td>—</td></tr>
+          <tr><th scope="row">الاسم</th><td>—</td></tr>
+          <tr><th scope="row">الموبايل</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="why">العيادة مش بتقدم فينير في الديمو ده، فمفيش حجز اتكتب.</p>
+      
+      
+      <p class="ev"><span>الدليل من النص:</span> —</p>
+    </section>
+    <section class="case">
+      <h2>T7 · <span class="st st-refused_missing_field">ناقص بيانات</span></h2>
+      <p class="tr" dir="rtl" lang="ar">لو سمحت عايز ميعاد تنظيف الجمعة الجاية الساعة 3 العصر.</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>تنظيف</td></tr>
+          <tr><th scope="row">الفرع</th><td>—</td></tr>
+          <tr><th scope="row">اليوم</th><td>2026-12-25</td></tr>
+          <tr><th scope="row">الساعة</th><td>15:00</td></tr>
+          <tr><th scope="row">الاسم</th><td>—</td></tr>
+          <tr><th scope="row">الموبايل</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="why">النص مش بيقول الفرع، فمفيش حجز اتكتب ومفيش ميعاد اتخترع.</p>
+      
+      
+      <p class="ev"><span>الدليل من النص:</span> <code>تنظيف</code> · <code>الجمعة</code> · <code>3</code></p>
+    </section>
+    <section class="case">
+      <h2>T8 · <span class="st st-refused_missing_field">ناقص بيانات</span></h2>
+      <p class="tr" dir="rtl" lang="ar">عايز كشف بكرة الساعة 3 في فرع التجمع.</p>
+      <table>
+        <caption>ما فهمه البرنامج من المكالمة</caption>
+        <tbody>
+          <tr><th scope="row">الخدمة</th><td>كشف واستشارة</td></tr>
+          <tr><th scope="row">الفرع</th><td>فرع التجمع الخامس</td></tr>
+          <tr><th scope="row">اليوم</th><td>2026-12-23</td></tr>
+          <tr><th scope="row">الساعة</th><td>—</td></tr>
+          <tr><th scope="row">الاسم</th><td>—</td></tr>
+          <tr><th scope="row">الموبايل</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="why">الساعة اتقالت من غير صباح/مساء، فمش واضح كفاية للحجز. مفيش حجز اتكتب ومفيش ميعاد اتخترع.</p>
+      
+      
+      <p class="ev"><span>الدليل من النص:</span> <code>كشف</code> · <code>التجمع</code> · <code>بكرة</code> · <code>3</code></p>
+    </section>
+  <footer>
+    <p>القاعدة اللي الديمو بيقيسها: الحجز بيتكتب بس لو الميعاد ده موجود فعلًا وفاضي في الأجندة. لو النص مش واضح، أو الخدمة مش موجودة، أو الميعاد مش موجود، البرنامج بيرفض ويقول السبب — مش بيقرب لصالحه.</p>
+    <p>اللي مش موجود هنا: التليفون نفسه. المكالمة الحقيقية محتاجة رقم ودفع لكل دقيقة، وده قرار فلوس لصاحب المشروع، فالديمو بيبدأ من النص.</p>
+  </footer>
+</main>
+</body>
+</html>
