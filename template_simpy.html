@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booked first, and a third room: what each change does to a clinic queue</title>
+<style>
+:root{--paper:#eef1f0;--ink:#14201e;--muted:#5f6b68;--line:#d7dedc;--card:#fff;
+--teal:#0d5049;--teal-soft:#dfeae8;--amber:#9a4f16;--amber-soft:#f6e7d8;--rose:#8c2f39;--rose-soft:#f7e3e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:56px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px}
+.lede{font-size:19px;line-height:1.55;color:#2c3835;margin:0 0 10px}
+.source-line{font-size:14px;color:var(--muted);margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 15px}
+.stat .n{font-family:"Iowan Old Style",Georgia,serif;font-size:29px;line-height:1.05;display:block;letter-spacing:-.01em}
+.stat .l{font-size:12.5px;color:var(--muted);display:block;margin-top:7px;line-height:1.35}
+h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:24px;margin:44px 0 12px;letter-spacing:-.01em}
+h3{font-size:15.5px;margin:0 0 6px}
+p{margin:0 0 14px}
+table{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{background:var(--teal-soft)}
+tr.warn td{background:var(--amber-soft)}
+.arm{font-weight:600;width:30%}
+.arm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.card.room{background:#f7fbfa;border-color:#cfe0dd}
+.card.prio{background:#fdf6ee;border-color:#e6d6c4}
+.card dl{margin:0}
+.card dt{font-size:13px;color:var(--muted);margin-top:10px}
+.card dd{margin:2px 0 10px;font-size:15.5px}
+.card ul{margin:6px 0 12px;padding-left:18px;font-size:14.5px;color:#31403c}
+.card li{margin-bottom:7px}
+.big{font-family:"Iowan Old Style",Georgia,serif;font-size:26px;display:block;line-height:1.15;margin-bottom:2px}
+.note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+code{font-size:13.5px;background:#e3e9e7;border-radius:4px;padding:1px 4px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a{color:var(--teal);text-underline-offset:2px}
+@media (max-width:680px){
+  .wrap{padding:36px 18px 56px}
+  .stats{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  table{font-size:13.5px}
+  th,td{padding:8px 5px}
+  .hide-sm{display:none}
+  .arm{width:44%}
+  .lede{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Clinic operations · a queue simulation, four designs</p>
+  <h1>Booked first, and a third room: what each change does to a clinic queue</h1>
+  <p class="lede">The same four weeks of arrivals, run through four queue designs. The published walk-in page said it could not model two things: booked patients getting seen before walk-ins, and a third room opening when the queue builds. Both are now parameters, so each change can be priced on its own.</p>
+  <p class="source-line">{{VISITS}} visits · {{FIRST}} to {{LAST}} · two branches · SimPy event simulation · seeded data, limits below</p>
+
+  <section class="stats" aria-label="Headline results">
+    <div class="stat"><span class="n">{{A_MEAN}} → {{C_MEAN}} min</span><span class="l">mean wait, first-come-first-served with two rooms, against the same queue with a third room that opens at {{TRIGGER}} waiting</span></div>
+    <div class="stat"><span class="n">{{B_BOOKED}} min</span><span class="l">booked patients' mean wait once they are served first, against {{A_BOOKED}} without priority</span></div>
+    <div class="stat"><span class="n">{{B_WALKIN}} min</span><span class="l">walk-in patients' mean wait under that same rule, against {{A_WALKIN}} without it</span></div>
+  </section>
+
+  <h2>The four designs, one arrival stream</h2>
+  <p>Every arm sees the same {{VISITS}} arrivals and the same service times, so a difference between two rows is the rule and not the sample. The third room opens when {{TRIGGER}} patients are waiting and closes after {{IDLE}} minutes with nobody waiting.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Design</th>
+        <th scope="col" class="num">Mean wait</th>
+        <th scope="col" class="num hide-sm">Median</th>
+        <th scope="col" class="num">90th pct</th>
+        <th scope="col" class="num">Over 16 min</th>
+        <th scope="col" class="num">Waiting hours</th>
+        <th scope="col" class="num hide-sm">Extra room hours</th>
+      </tr>
+    </thead>
+    <tbody>
+{{ROWS}}
+    </tbody>
+  </table>
+  <p class="note">Row A is the design the published page assumed. It lands at {{A_MEAN}} minutes against that page's {{PUB_MEAN}}, and the difference is the service-time draw, not the rule: the page drew service times in the same pass as arrivals, this run draws them separately with seed {{SSEED}} so every arm can share them.</p>
+
+  <h2>What the third room buys</h2>
+  <div class="card room">
+    <span class="big">{{RATIO}} waiting hours saved per extra room hour</span>
+    <p>{{SAVED}} of the {{A_WAITHOURS}} hours patients spent waiting disappear when a third room opens at a queue of {{TRIGGER}}. It is open {{C_EXTRA}} hours across the four weeks, about {{PERDAY_ROOM}} hours a day over the {{DAYS}} open days, which is roughly the last two hours of the morning rush on each of them.</p>
+    <p>That is the whole argument for the room, and it is a staffing question rather than a modelling one: {{PERDAY_ROOM}} hours of a clinician's day for {{PERDAY_WAIT}} hours of patient waiting, measured against the same arrivals.</p>
+  </div>
+
+  <h2>What priority does, and who pays for it</h2>
+  <div class="card prio">
+    <span class="big">Booked patients wait {{B_BOOKED}} minutes instead of {{A_BOOKED}}. Walk-ins wait {{B_WALKIN}} instead of {{A_WALKIN}}.</span>
+    <p>The total barely moves: {{A_MEAN}} against {{B_MEAN}} minutes on average, because the queue is the same size either way. Priority is a transfer, not a saving. Fifteen minutes come off every booked patient's wait and three minutes are added to every walk-in's, which is exactly what a clinic is choosing when it decides who goes first, and it is a policy decision rather than a technical one.</p>
+    <p>With both changes in place the two groups land at {{D_BOOKED}} minutes for booked and {{D_WALKIN}} for walk-ins, and the room still does most of the work.</p>
+  </div>
+
+  <h2>What each number means</h2>
+  <div class="card">
+    <dl>
+      <dt>Wait</dt><dd>minutes from the patient's arrival to the moment a room starts seeing them. Not the time to leaving the building.</dd>
+      <dt>Mean wait</dt><dd>the arithmetic mean across every visit in the arm. The median and the 90th percentile are shown beside it because a long tail pulls the mean up.</dd>
+      <dt>Over 16 min</dt><dd>the share of visits that waited longer than 16 minutes, the baseline figure in the published Gulf study the earlier page compares against.</dd>
+      <dt>Waiting hours</dt><dd>every visit's wait added together, in hours. It is the quantity a clinic actually spends, because it is paid in people's time.</dd>
+      <dt>Extra room hours</dt><dd>hours the third room was open in that arm, from the moment the queue reached {{TRIGGER}} to the moment it had been empty for {{IDLE}} minutes.</dd>
+      <dt>Priority</dt><dd>booked patients are taken before walk-ins when a room frees up. Walk-ins are not refused, and within each group the order is still first come, first served.</dd>
+    </dl>
+  </div>
+
+  <h2>What this does not tell you</h2>
+  <div class="card">
+    <ul>
+      <li><strong>The data is simulated.</strong> <code>visits.csv</code> is generated by <code>make_data.py</code> with seed 20261228: two branches, two consulting rooms, a morning surge, consultation length drawn from a lognormal with a mean near 15 minutes. No real patient is described here.</li>
+      <li><strong>The extra room has no price.</strong> The page counts its hours and stops there. Whether {{PERDAY_ROOM}} hours of a clinician is worth {{PERDAY_WAIT}} hours of patient waiting is a wage question this model does not answer.</li>
+      <li><strong>Priority is a fairness choice, not an optimisation.</strong> The model shows the transfer; it cannot say whether making walk-ins wait longer is acceptable to the clinic or its patients.</li>
+      <li><strong>No-shows are not modelled</strong>, so nothing here speaks to the 21% no-show rate in the published study.</li>
+      <li><strong>The trigger is a parameter, not a finding.</strong> {{TRIGGER}} waiting patients was chosen as a plausible rule; a clinic that opens the room at 4, or keeps it open all morning, gets different numbers from the same model.</li>
+    </ul>
+  </div>
+
+  <h2>Reproduce it</h2>
+  <div class="card">
+    <p>Every number on this page comes from these files, which sit beside it in the repository:</p>
+    <ul>
+      <li><code>visits.csv</code> - the arrival stream, {{VISITS}} rows, seed 20261228</li>
+      <li><code>model.py</code> - the SimPy model of the four arms; writes <code>results.json</code></li>
+      <li><code>results.json</code> - the numbers this page is built from</li>
+      <li><code>build_simpy.py</code> and <code>template_simpy.html</code> - the two files that turn <code>results.json</code> into this page</li>
+    </ul>
+    <p class="note">Run <code>python3 model.py</code> then <code>python3 build_simpy.py</code>. The model needs <code>simpy</code>, which is the library this page exists to use (row 345 in the skills library).</p>
+  </div>
+
+  <footer>
+    Built {{BUILT}} · one static page, no tracking, no external requests · queue model: SimPy {{SIMPY}} · service seed {{SSEED}} · arrival seed 20261228
+  </footer>
+</main>
+</body>
+</html>

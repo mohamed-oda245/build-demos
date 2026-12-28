@@ -1,0 +1,71 @@
+{
+ "source": "visits.csv, seed 20261228, 3,645 visits, two branches, 1-26 Dec 2026",
+ "service_seed": 20261229,
+ "extra_room_trigger": 6,
+ "extra_room_idle_min": 10,
+ "published_page": {
+  "mean_wait": 20.3,
+  "median_wait": 15.2,
+  "p90_wait": 49.3,
+  "mean_wait_walkin": 20.3,
+  "mean_wait_booked": 20.7
+ },
+ "arms": {
+  "A": {
+   "label": "First-come-first-served, two rooms (what the page assumed)",
+   "visits": 3645,
+   "mean_wait": 18.5,
+   "median_wait": 13.6,
+   "p90_wait": 45.9,
+   "mean_wait_walkin": 18.4,
+   "mean_wait_booked": 18.9,
+   "walkin_n": 3038,
+   "booked_n": 607,
+   "over_16min": 45.5,
+   "total_wait_hours": 1124.2,
+   "extra_room_hours": 0.0
+  },
+  "B": {
+   "label": "Booked patients served first, two rooms",
+   "visits": 3645,
+   "mean_wait": 18.4,
+   "median_wait": 10.0,
+   "p90_wait": 48.6,
+   "mean_wait_walkin": 21.4,
+   "mean_wait_booked": 3.8,
+   "walkin_n": 3038,
+   "booked_n": 607,
+   "over_16min": 40.5,
+   "total_wait_hours": 1120.2,
+   "extra_room_hours": 0.0
+  },
+  "C": {
+   "label": "First-come-first-served, third room at a queue of 6",
+   "visits": 3645,
+   "mean_wait": 9.1,
+   "median_wait": 6.5,
+   "p90_wait": 23.4,
+   "mean_wait_walkin": 9.1,
+   "mean_wait_booked": 8.9,
+   "walkin_n": 3038,
+   "booked_n": 607,
+   "over_16min": 24.8,
+   "total_wait_hours": 552.3,
+   "extra_room_hours": 77.3
+  },
+  "D": {
+   "label": "Booked first, third room at a queue of 6",
+   "visits": 3645,
+   "mean_wait": 8.9,
+   "median_wait": 4.8,
+   "p90_wait": 24.4,
+   "mean_wait_walkin": 10.0,
+   "mean_wait_booked": 3.0,
+   "walkin_n": 3038,
+   "booked_n": 607,
+   "over_16min": 23.1,
+   "total_wait_hours": 538.7,
+   "extra_room_hours": 82.0
+  }
+ }
+}

@@ -19,6 +19,7 @@ h1{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600
   font-size:clamp(30px,5.2vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px}
 .lede{font-size:19px;line-height:1.55;color:#33302b;margin:0 0 10px}
 .source-line{font-size:14px;color:var(--muted);margin:18px 0 0}
+.next{font-size:15px;background:#e6eeec;border:1px solid #cfe0dd;border-radius:10px;padding:12px 14px;margin:18px 0 0;color:#243430}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 8px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px}
 .stat .n{font-family:"Iowan Old Style",Georgia,serif;font-size:30px;line-height:1.05;letter-spacing:-.01em;display:block}
@@ -73,6 +74,8 @@ a{color:var(--teal);text-underline-offset:2px}
   <p class="lede">A clinic group with two branches and heavy walk-in traffic loads four weeks of arrivals and service starts.
   The page answers three questions: what share of visits were walk-ins, how long people waited, and which hours produce almost half of all the waiting.</p>
   <p class="source-line">{{FIRST}} to {{LAST}} · {{VISITS}} visits · {{BRANCHES}} · seeded data, see the limits below</p>
+
+  <p class="next">Next: the same four weeks run through four queue designs, with booked-patient priority and a third room that opens when the queue builds as parameters. <a href="walk-in-waits-simpy.html">The version that models the two limits below</a>.</p>
 
   <section class="stats" aria-label="Headline numbers">
     <div class="stat"><span class="n">{{VISITS}}</span><span class="l">visits in the four weeks</span></div>
