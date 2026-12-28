@@ -1,0 +1,124 @@
+{
+ "visits": 3645,
+ "first_day": "2026-12-01",
+ "last_day": "2026-12-26",
+ "branches": [
+  "Al Wasl",
+  "Deira"
+ ],
+ "walkin_share": 83.3,
+ "walkin_count": 3038,
+ "booked_count": 607,
+ "mean_wait": 20.3,
+ "median_wait": 15.2,
+ "p90_wait": 49.3,
+ "max_wait": 109.5,
+ "total_wait_hours": 1235.7,
+ "mean_wait_walkin": 20.3,
+ "mean_wait_booked": 20.7,
+ "hours": [
+  {
+   "hour": 8,
+   "arrivals": 189,
+   "mean_wait": 1.7,
+   "total_wait": 326.0,
+   "share_of_wait": 0.4
+  },
+  {
+   "hour": 9,
+   "arrivals": 409,
+   "mean_wait": 8.6,
+   "total_wait": 3502.0,
+   "share_of_wait": 4.7
+  },
+  {
+   "hour": 10,
+   "arrivals": 504,
+   "mean_wait": 26.0,
+   "total_wait": 13098.0,
+   "share_of_wait": 17.7
+  },
+  {
+   "hour": 11,
+   "arrivals": 465,
+   "mean_wait": 42.4,
+   "total_wait": 19733.0,
+   "share_of_wait": 26.6
+  },
+  {
+   "hour": 12,
+   "arrivals": 259,
+   "mean_wait": 38.7,
+   "total_wait": 10016.0,
+   "share_of_wait": 13.5
+  },
+  {
+   "hour": 13,
+   "arrivals": 234,
+   "mean_wait": 24.6,
+   "total_wait": 5762.0,
+   "share_of_wait": 7.8
+  },
+  {
+   "hour": 14,
+   "arrivals": 318,
+   "mean_wait": 15.8,
+   "total_wait": 5011.0,
+   "share_of_wait": 6.8
+  },
+  {
+   "hour": 15,
+   "arrivals": 381,
+   "mean_wait": 16.6,
+   "total_wait": 6306.0,
+   "share_of_wait": 8.5
+  },
+  {
+   "hour": 16,
+   "arrivals": 326,
+   "mean_wait": 16.2,
+   "total_wait": 5291.0,
+   "share_of_wait": 7.1
+  },
+  {
+   "hour": 17,
+   "arrivals": 279,
+   "mean_wait": 14.8,
+   "total_wait": 4126.0,
+   "share_of_wait": 5.6
+  },
+  {
+   "hour": 18,
+   "arrivals": 179,
+   "mean_wait": 4.9,
+   "total_wait": 877.0,
+   "share_of_wait": 1.2
+  },
+  {
+   "hour": 19,
+   "arrivals": 102,
+   "mean_wait": 0.9,
+   "total_wait": 93.0,
+   "share_of_wait": 0.1
+  }
+ ],
+ "top2": [
+  {
+   "hour": 10,
+   "arrivals": 504,
+   "mean_wait": 26.0,
+   "total_wait": 13098.0,
+   "share_of_wait": 17.7
+  },
+  {
+   "hour": 11,
+   "arrivals": 465,
+   "mean_wait": 42.4,
+   "total_wait": 19733.0,
+   "share_of_wait": 26.6
+  }
+ ],
+ "top2_share": 44.3,
+ "top2_wait_hours": 547.2,
+ "over_16min": 48.3
+}
