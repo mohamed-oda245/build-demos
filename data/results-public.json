@@ -1,0 +1,428 @@
+{
+ "thresholds": {
+  "water_min_frac": 0.03,
+  "water_support_frac": 0.08,
+  "pool_min_frac": 0.01,
+  "green_min_frac": 0.05,
+  "bright_luma": 120
+ },
+ "checked_on": "2026-12-28",
+ "listings": [
+  {
+   "ref": "a",
+   "label": "a 2-bedroom Dubai apartment",
+   "photos": [
+    {
+     "frame": 1,
+     "water": 0.0044,
+     "green": 0.0,
+     "luma": 166.8
+    },
+    {
+     "frame": 2,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 164.5
+    },
+    {
+     "frame": 3,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 193.5
+    },
+    {
+     "frame": 4,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 191.5
+    },
+    {
+     "frame": 5,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 172.1
+    },
+    {
+     "frame": 6,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 173.5
+    },
+    {
+     "frame": 7,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 166.7
+    },
+    {
+     "frame": 8,
+     "water": 0.0001,
+     "green": 0.0,
+     "luma": 181.4
+    }
+   ],
+   "claims": [
+    {
+     "claim": "pool_view",
+     "kind": "pool",
+     "verdict": "contradicted",
+     "evidence": 0.0044
+    },
+    {
+     "claim": "bedrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bright",
+     "kind": "bright",
+     "verdict": "supported",
+     "evidence": 172.8
+    }
+   ],
+   "checkable": 2,
+   "contradicted": 1
+  },
+  {
+   "ref": "b",
+   "label": "a 2-bedroom Dubai apartment",
+   "photos": [
+    {
+     "frame": 1,
+     "water": 0.0429,
+     "green": 0.0004,
+     "luma": 154.6
+    },
+    {
+     "frame": 2,
+     "water": 0.0322,
+     "green": 0.0002,
+     "luma": 164.8
+    },
+    {
+     "frame": 3,
+     "water": 0.0321,
+     "green": 0.0004,
+     "luma": 157.7
+    },
+    {
+     "frame": 4,
+     "water": 0.0189,
+     "green": 0.0007,
+     "luma": 134.8
+    },
+    {
+     "frame": 5,
+     "water": 0.0183,
+     "green": 0.0004,
+     "luma": 145.2
+    },
+    {
+     "frame": 6,
+     "water": 0.4893,
+     "green": 0.0006,
+     "luma": 133.2
+    },
+    {
+     "frame": 7,
+     "water": 0.2576,
+     "green": 0.001,
+     "luma": 115.6
+    },
+    {
+     "frame": 8,
+     "water": 0.0271,
+     "green": 0.0017,
+     "luma": 151.2
+    }
+   ],
+   "claims": [
+    {
+     "claim": "sea_view",
+     "kind": "water",
+     "verdict": "supported",
+     "evidence": 0.4893
+    },
+    {
+     "claim": "high_floor",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bedrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bathrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "vacant",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "walk_in",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    }
+   ],
+   "checkable": 1,
+   "contradicted": 0
+  },
+  {
+   "ref": "c",
+   "label": "a 2-bedroom Dubai apartment",
+   "photos": [
+    {
+     "frame": 1,
+     "water": 0.0207,
+     "green": 0.0001,
+     "luma": 163.5
+    },
+    {
+     "frame": 2,
+     "water": 0.0315,
+     "green": 0.0004,
+     "luma": 163.9
+    },
+    {
+     "frame": 3,
+     "water": 0.0201,
+     "green": 0.0,
+     "luma": 167.9
+    },
+    {
+     "frame": 4,
+     "water": 0.0152,
+     "green": 0.0,
+     "luma": 179.2
+    },
+    {
+     "frame": 5,
+     "water": 0.0195,
+     "green": 0.002,
+     "luma": 158.1
+    },
+    {
+     "frame": 6,
+     "water": 0.0482,
+     "green": 0.0235,
+     "luma": 175.4
+    },
+    {
+     "frame": 7,
+     "water": 0.0518,
+     "green": 0.002,
+     "luma": 174.2
+    },
+    {
+     "frame": 8,
+     "water": 0.015,
+     "green": 0.0,
+     "luma": 161.1
+    }
+   ],
+   "claims": [
+    {
+     "claim": "pool_view",
+     "kind": "pool",
+     "verdict": "supported",
+     "evidence": 0.0518
+    },
+    {
+     "claim": "bedrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bathrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "vacant",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    }
+   ],
+   "checkable": 1,
+   "contradicted": 0
+  },
+  {
+   "ref": "d",
+   "label": "a 4-bedroom Dubai apartment",
+   "photos": [
+    {
+     "frame": 1,
+     "water": 0.1935,
+     "green": 0.2035,
+     "luma": 165.1
+    },
+    {
+     "frame": 2,
+     "water": 0.0021,
+     "green": 0.0958,
+     "luma": 158.5
+    },
+    {
+     "frame": 3,
+     "water": 0.0,
+     "green": 0.001,
+     "luma": 169.3
+    },
+    {
+     "frame": 4,
+     "water": 0.0107,
+     "green": 0.0001,
+     "luma": 153.4
+    },
+    {
+     "frame": 5,
+     "water": 0.0115,
+     "green": 0.0,
+     "luma": 157.0
+    },
+    {
+     "frame": 6,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 134.4
+    },
+    {
+     "frame": 7,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 129.2
+    },
+    {
+     "frame": 8,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 152.8
+    }
+   ],
+   "claims": [
+    {
+     "claim": "water_view",
+     "kind": "water",
+     "verdict": "supported",
+     "evidence": 0.1935
+    },
+    {
+     "claim": "palm_view",
+     "kind": "water",
+     "verdict": "supported",
+     "evidence": 0.1935
+    },
+    {
+     "claim": "bedrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bathrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    }
+   ],
+   "checkable": 2,
+   "contradicted": 0
+  },
+  {
+   "ref": "e",
+   "label": "a 1-bedroom Dubai apartment",
+   "photos": [
+    {
+     "frame": 1,
+     "water": 0.0289,
+     "green": 0.0,
+     "luma": 145.4
+    },
+    {
+     "frame": 2,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 178.5
+    },
+    {
+     "frame": 3,
+     "water": 0.0102,
+     "green": 0.0004,
+     "luma": 176.7
+    },
+    {
+     "frame": 4,
+     "water": 0.0035,
+     "green": 0.0,
+     "luma": 175.2
+    },
+    {
+     "frame": 5,
+     "water": 0.0049,
+     "green": 0.0001,
+     "luma": 163.8
+    },
+    {
+     "frame": 6,
+     "water": 0.0003,
+     "green": 0.0,
+     "luma": 163.1
+    },
+    {
+     "frame": 7,
+     "water": 0.0,
+     "green": 0.0,
+     "luma": 148.0
+    },
+    {
+     "frame": 8,
+     "water": 0.2172,
+     "green": 0.004,
+     "luma": 167.6
+    }
+   ],
+   "claims": [
+    {
+     "claim": "pool_view",
+     "kind": "pool",
+     "verdict": "supported",
+     "evidence": 0.2172
+    },
+    {
+     "claim": "furnished",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bedrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    },
+    {
+     "claim": "bathrooms",
+     "kind": "unverifiable",
+     "verdict": "cannot verify from pixels",
+     "evidence": null
+    }
+   ],
+   "checkable": 1,
+   "contradicted": 0
+  }
+ ]
+}
