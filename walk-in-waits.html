@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk-ins and waiting: four weeks of timestamps, measured</title>
+<style>
+:root{
+  --paper:#eef1f0; --ink:#14201e; --muted:#5f6b68; --line:#d7dedc;
+  --teal:#0d5049; --teal-soft:#dfeae8; --amber:#9a4f16; --amber-soft:#f6e7d8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600;
+  font-size:clamp(30px,5.2vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px}
+.lede{font-size:19px;line-height:1.55;color:#33302b;margin:0 0 10px}
+.source-line{font-size:14px;color:var(--muted);margin:18px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px}
+.stat .n{font-family:"Iowan Old Style",Georgia,serif;font-size:30px;line-height:1.05;letter-spacing:-.01em;display:block}
+.stat .l{font-size:12.5px;color:var(--muted);display:block;margin-top:7px;line-height:1.35}
+h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:46px 0 12px}
+h3{font-size:15px;margin:0 0 6px;letter-spacing:.01em}
+p{margin:0 0 14px}
+.find{background:var(--teal-soft);border:1px solid #cfe0dd;border-radius:14px;padding:22px 22px 6px;margin:22px 0 0}
+.find p{font-size:17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+.pair div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pair .big{font-family:"Iowan Old Style",Georgia,serif;font-size:26px;display:block;line-height:1.1}
+.pair .sm{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num-col{text-align:right}
+.bar-cell{width:34%;padding-right:12px}
+.bar{display:block;height:9px;border-radius:5px;background:#c9d8d5}
+tr.peak td{background:#f8efe4}
+tr.peak .bar{background:var(--amber)}
+tr.peak td:first-child{font-weight:600}
+.note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
+.card.baseline{background:#fbf4ec;border-color:#e6d6c4}
+.card dl{margin:0}
+.card dt{font-size:13.5px;color:var(--muted);margin-top:10px}
+.card dd{margin:2px 0 10px;font-size:15px}
+.card ul{margin:6px 0 12px;padding-left:18px;font-size:14.5px;color:#3a3631}
+.card li{margin-bottom:7px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber);background:var(--amber-soft);border-radius:4px;padding:2px 6px;margin-bottom:8px}
+.tag.ours{color:var(--teal);background:var(--teal-soft)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a{color:var(--teal);text-underline-offset:2px}
+@media (max-width:640px){
+  .wrap{padding:36px 18px 56px}
+  .stats{grid-template-columns:1fr 1fr}
+  .pair,.cards{grid-template-columns:1fr}
+  .bar-col{display:none}
+  .bar-cell{width:auto}
+  .lede{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Clinic operations · measured from timestamps</p>
+  <h1>Walk-ins and waiting: four weeks of timestamps, measured</h1>
+  <p class="lede">A clinic group with two branches and heavy walk-in traffic loads four weeks of arrivals and service starts.
+  The page answers three questions: what share of visits were walk-ins, how long people waited, and which hours produce almost half of all the waiting.</p>
+  <p class="source-line">2026-12-01 to 2026-12-26 · 3,645 visits · Al Wasl and Deira · seeded data, see the limits below</p>
+
+  <section class="stats" aria-label="Headline numbers">
+    <div class="stat"><span class="n">3,645</span><span class="l">visits in the four weeks</span></div>
+    <div class="stat"><span class="n">83.3%</span><span class="l">arrived without an appointment</span></div>
+    <div class="stat"><span class="n">20.3 min</span><span class="l">mean wait, arrival to being seen</span></div>
+    <div class="stat"><span class="n">49.3 min</span><span class="l">one visit in ten waited longer</span></div>
+  </section>
+
+  <section class="find">
+    <p><strong>Two hours carry 44.3% of every minute waited.</strong>
+    10:00 averages 26 minutes and contributes 17.7% of the total.
+    11:00 is the worst hour of the day at 42.4 minutes and contributes 26.6%.
+    Those two hours account for 547 of the 1,236 hours patients spent waiting in four weeks.</p>
+    <div class="pair">
+      <div><span class="big">11:00</span><span class="sm">the peak: mean wait 42.4 min, 26.6% of all waiting</span></div>
+      <div><span class="big">48.3%</span><span class="sm">of visits waited more than 16 minutes</span></div>
+    </div>
+  </section>
+
+  <h2>Waiting by hour of arrival</h2>
+  <p>Arrivals rise through the morning faster than two consulting rooms can clear them, so the queue built at 10:00 is still there at 11:00. The afternoon never recovers the same backlog.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Arrival hour</th><th scope="col" class="num-col">Visits</th><th scope="col" class="num-col">Mean wait</th><th scope="col" class="bar-col">Mean wait, scaled</th><th scope="col" class="num-col">Share of all waiting</th></tr>
+    </thead>
+    <tbody>
+<tr><td>08:00</td><td class="num">189</td><td class="num">1.7</td><td class="bar-cell"><span class="bar" style="width:4.0%"></span></td><td class="num">0.4%</td></tr>
+<tr><td>09:00</td><td class="num">409</td><td class="num">8.6</td><td class="bar-cell"><span class="bar" style="width:20.3%"></span></td><td class="num">4.7%</td></tr>
+<tr class="peak"><td>10:00</td><td class="num">504</td><td class="num">26.0</td><td class="bar-cell"><span class="bar" style="width:61.3%"></span></td><td class="num">17.7%</td></tr>
+<tr class="peak"><td>11:00</td><td class="num">465</td><td class="num">42.4</td><td class="bar-cell"><span class="bar" style="width:100.0%"></span></td><td class="num">26.6%</td></tr>
+<tr><td>12:00</td><td class="num">259</td><td class="num">38.7</td><td class="bar-cell"><span class="bar" style="width:91.3%"></span></td><td class="num">13.5%</td></tr>
+<tr><td>13:00</td><td class="num">234</td><td class="num">24.6</td><td class="bar-cell"><span class="bar" style="width:58.0%"></span></td><td class="num">7.8%</td></tr>
+<tr><td>14:00</td><td class="num">318</td><td class="num">15.8</td><td class="bar-cell"><span class="bar" style="width:37.3%"></span></td><td class="num">6.8%</td></tr>
+<tr><td>15:00</td><td class="num">381</td><td class="num">16.6</td><td class="bar-cell"><span class="bar" style="width:39.2%"></span></td><td class="num">8.5%</td></tr>
+<tr><td>16:00</td><td class="num">326</td><td class="num">16.2</td><td class="bar-cell"><span class="bar" style="width:38.2%"></span></td><td class="num">7.1%</td></tr>
+<tr><td>17:00</td><td class="num">279</td><td class="num">14.8</td><td class="bar-cell"><span class="bar" style="width:34.9%"></span></td><td class="num">5.6%</td></tr>
+<tr><td>18:00</td><td class="num">179</td><td class="num">4.9</td><td class="bar-cell"><span class="bar" style="width:11.6%"></span></td><td class="num">1.2%</td></tr>
+<tr><td>19:00</td><td class="num">102</td><td class="num">0.9</td><td class="bar-cell"><span class="bar" style="width:2.1%"></span></td><td class="num">0.1%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Hours shaded amber are the two that carry the most waiting. The bar is the mean wait for that hour against the largest mean wait in the day.</p>
+
+  <h2>Their numbers, and ours</h2>
+  <div class="cards">
+    <div class="card baseline">
+      <span class="tag">Theirs</span>
+      <h3>Emirates Health Services primary care, published 2025</h3>
+      <dl>
+        <dt>Walk-in share</dt><dd>80.91% (285,700 of 353,129 visits)</dd>
+        <dt>Average wait at baseline</dt><dd>above 16 minutes</dd>
+        <dt>No-show rate at baseline</dt><dd>21%</dd>
+      </dl>
+      <p class="note">Source: JMIR Formative Research 2025;9:e64936, <a href="https://formative.jmir.org/2025/1/e64936/">formative.jmir.org/2025/1/e64936</a>, read 28 December 2026. A different health system, a different measurement method, and a real population rather than a model: this is context for the shape, not a benchmark we beat or miss.</p>
+    </div>
+    <div class="card">
+      <span class="tag ours">Ours</span>
+      <h3>The same three questions, on this data</h3>
+      <dl>
+        <dt>Walk-in share</dt><dd>83.3% (3,038 of 3,645 visits)</dd>
+        <dt>Mean wait</dt><dd>20.3 minutes, median 15.2, 90th percentile 49.3</dd>
+        <dt>Waits over 16 minutes</dt><dd>48.3% of visits</dd>
+      </dl>
+      <p class="note">Every number on this page is recomputed from <code>visits.csv</code> by <code>analyse.py</code>. Nothing is typed in by hand.</p>
+    </div>
+  </div>
+
+  <h2>What each number means</h2>
+  <div class="card">
+    <dl>
+      <dt>Wait</dt><dd>minutes from the arrival timestamp to the service-start timestamp, per visit. It is not the time from arrival to leaving the building.</dd>
+      <dt>Walk-in</dt><dd>a visit whose booking flag is "no". In this data that flag is assigned per arrival hour, so the walk-in share is a property of the scenario, not a finding.</dd>
+      <dt>Mean wait</dt><dd>the arithmetic mean of every visit's wait. The median is shown beside it because a few long waits pull the mean up.</dd>
+      <dt>90th percentile</dt><dd>the wait that one visit in ten exceeded. The largest wait in the file is 109.5 minutes.</dd>
+      <dt>Share of all waiting</dt><dd>the minutes waited by visits that arrived in that hour, divided by the minutes waited by every visit. It is a share of waiting, not a share of visits.</dd>
+    </dl>
+  </div>
+
+  <h2>What this does not tell you</h2>
+  <div class="card">
+    <ul>
+      <li><strong>The data is simulated.</strong> It is generated by <code>make_data.py</code> with seed 20261228: two branches, two consulting rooms each, arrivals shaped like a morning surge, consultation length drawn from a lognormal with a mean near 15 minutes. It is not a real clinic's export, and no real patient is described here.</li>
+      <li><strong>Booked and walk-in patients wait the same in this model</strong> (20.3 for walk-ins against 20.7 for booked visits) because the queue is first-come-first-served. The published study says walk-in visits often wait longer, which needs a priority rule this model does not have.</li>
+      <li><strong>No-shows are not modelled.</strong> Every generated arrival is seen, so this page cannot say anything about the 21% no-show rate in the source.</li>
+      <li><strong>A real export will look different.</strong> Real arrivals cluster in ways a Poisson rate does not, real consultations vary by doctor and complaint, and real clinics open extra rooms when the queue builds. Feed the same script a real export and the shape may change.</li>
+      <li><strong>The two hours are a diagnosis, not a fix.</strong> Moving one room to cover 10:00 to 12:00 is the obvious next test, and this page does not run it.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Built 2026-12-28 · one static page, no tracking, no external requests · data: <code>visits.csv</code>, seed 20261228 · numbers: <code>summary.json</code>
+  </footer>
+</main>
+</body>
+</html>

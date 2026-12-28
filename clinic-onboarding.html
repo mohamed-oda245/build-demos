@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استمارة تشغيل العيادة · Clinic onboarding</title>
+<style>
+  :root {
+    --ink:#14181c; --muted:#5d6b75; --line:#dde3e7; --bg:#f7f8f7; --card:#ffffff;
+    --accent:#1c6b4f; --accent-soft:#e8f2ec; --warn:#a3401a; --warn-soft:#fdf0e9;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 18px 96px; }
+  header { margin-bottom: 26px; }
+  h1 { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.25; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin:0; max-width: 62ch; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  fieldset { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:18px 18px 22px; margin:0 0 18px; }
+  legend { font-weight:700; padding:0 8px; }
+  .hint { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px 16px; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .full { grid-column: 1 / -1; }
+  label { display:block; font-size:14px; font-weight:600; margin-bottom:5px; }
+  label .opt { font-weight:400; color:var(--muted); }
+  input, select, textarea { width:100%; font:inherit; color:inherit; background:#fff;
+    border:1px solid var(--line); border-radius:7px; padding:9px 11px; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--accent-soft); border-color:var(--accent); }
+  textarea { min-height:64px; resize:vertical; }
+  .rows { display:grid; gap:10px; margin-bottom:12px; }
+  .row { display:grid; grid-template-columns: 1.6fr .7fr .7fr .7fr 36px; gap:8px; align-items:center; }
+  .row.q { grid-template-columns: 1fr 1.4fr 36px; }
+  .row.b { grid-template-columns: 1.3fr 1fr 1.4fr 36px; }
+  .del { border:1px solid var(--line); background:#fff; border-radius:7px; height:36px; cursor:pointer;
+         color:var(--muted); font-size:16px; line-height:1; }
+  .del:hover { border-color:var(--warn); color:var(--warn); }
+  button.add { background:var(--accent-soft); color:var(--accent); border:1px solid #cfe3d8; border-radius:7px;
+    padding:8px 13px; font:inherit; font-weight:600; cursor:pointer; }
+  button.add:hover { background:#dcece3; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
+  button.primary { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:12px 20px;
+    font:inherit; font-weight:700; cursor:pointer; }
+  button.primary:hover { background:#175b43; }
+  button.ghost { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 18px;
+    font:inherit; cursor:pointer; }
+  .out { margin-top:26px; }
+  .out h2 { font-size:18px; margin:0 0 8px; }
+  .flags { background:var(--warn-soft); border:1px solid #f0d6c8; color:var(--warn); border-radius:9px;
+    padding:12px 14px; margin:0 0 16px; font-size:14px; }
+  .flags ul { margin:6px 0 0; padding-inline-start:20px; }
+  pre { background:#101614; color:#e8eeea; padding:14px; border-radius:9px; overflow:auto; font-size:13px;
+        direction:ltr; text-align:left; }
+  .summary { background:var(--card); border:1px solid var(--line); border-radius:9px; padding:16px; }
+  .summary h3 { margin:0 0 10px; font-size:15px; }
+  .summary dl { display:grid; grid-template-columns: max-content 1fr; gap:6px 14px; margin:0; font-size:14px; }
+  .summary dt { color:var(--muted); }
+  .summary dd { margin:0; }
+  .note { color:var(--muted); font-size:13px; margin-top:14px; }
+  @media (max-width: 720px) {
+    .grid, .grid.three { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr 1fr; }
+    .row .del { grid-column: 1 / -1; width:100%; }
+    .row.q, .row.b { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+<header>
+  <h1>استمارة تشغيل العيادة</h1>
+  <p class="lede">العيادة اللي وافقت تشتغل معانا بتملا الاستمارة دي مرة واحدة، وبنطلع منها ملف منظّم المساعد الصوتي بيقرأ منه: الخدمات والأسعار والمواعيد والأسئلة اللي الاستقبال بيرد عليها كل يوم.</p>
+  <p class="meta">بيتحفظ تلقائياً على الجهاز ده. مفيش حاجة بتتبعت لأي مكان. لما تخلص، نزّل الملف وابعتهولنا.</p>
+</header>
+
+<form id="f" novalidate>
+  <fieldset>
+    <legend>العيادة</legend>
+    <p class="hint">الاسم اللي المرضى بيعرفوه، مش الاسم القانوني.</p>
+    <div class="grid">
+      <div><label for="clinicName">اسم العيادة</label><input id="clinicName" name="clinicName" autocomplete="organization" placeholder="مثال: عيادة النور"></div>
+      <div><label for="specialty">التخصص</label><input id="specialty" name="specialty" placeholder="أسنان، جلدية، أطفال…"></div>
+      <div><label for="contactName">الشخص المسؤول</label><input id="contactName" name="contactName" autocomplete="name"></div>
+      <div><label for="contactPhone">رقم الموبايل <span class="opt">(للتواصل معانا)</span></label><input id="contactPhone" name="contactPhone" inputmode="tel" autocomplete="tel" placeholder="01…"></div>
+      <div><label for="currency">العملة</label>
+        <select id="currency" name="currency">
+          <option value="EGP">جنيه مصري (EGP)</option>
+          <option value="SAR">ريال سعودي (SAR)</option>
+          <option value="AED">درهم إماراتي (AED)</option>
+          <option value="USD">دولار (USD)</option>
+        </select>
+      </div>
+      <div><label for="timezone">توقيت المواعيد</label>
+        <select id="timezone" name="timezone">
+          <option value="Africa/Cairo">القاهرة</option>
+          <option value="Asia/Riyadh">الرياض</option>
+          <option value="Asia/Dubai">دبي</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>الفروع والمواعيد</legend>
+    <p class="hint">فرع في كل سطر. ساعات العمل بصيغة 24 ساعة، والفرع اللي مقفول يوم الجمعة سيب يومه فاضي.</p>
+    <div class="rows" id="branchRows"></div>
+    <button type="button" class="add" data-add="branch">+ ضيف فرع</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>الخدمات والأسعار</legend>
+    <p class="hint">كل خدمة بسعرها. لو السعر بيتغير حسب الحالة، اكتب المدى واكتب "من" في خانة السعر. السعر الناقص بيتعلّم عليه في الآخر ومش بيتخمن.</p>
+    <div class="rows" id="serviceRows"></div>
+    <button type="button" class="add" data-add="service">+ ضيف خدمة</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>قواعد الحجز</legend>
+    <div class="grid three">
+      <div><label for="slotMinutes">مدة الكشف</label>
+        <select id="slotMinutes" name="slotMinutes">
+          <option value="15">15 دقيقة</option><option value="20">20 دقيقة</option>
+          <option value="30" selected>30 دقيقة</option><option value="45">45 دقيقة</option>
+          <option value="60">60 دقيقة</option>
+        </select>
+      </div>
+      <div><label for="leadHours">أقل مدة قبل الحجز <span class="opt">(ساعات)</span></label><input id="leadHours" name="leadHours" type="number" min="0" step="1" value="2"></div>
+      <div><label for="cancelHours">إلغاء قبل الموعد بـ <span class="opt">(ساعات)</span></label><input id="cancelHours" name="cancelHours" type="number" min="0" step="1" value="6"></div>
+      <div><label for="deposit">عربون مطلوب؟</label>
+        <select id="deposit" name="deposit"><option value="no">لا</option><option value="yes">نعم</option></select>
+      </div>
+      <div><label for="walkins">بتقبلوا حالات بدون ميعاد؟</label>
+        <select id="walkins" name="walkins"><option value="no">لا</option><option value="yes">نعم</option></select>
+      </div>
+      <div><label for="escalateTo">لو المريض طلب حد من الفريق</label><input id="escalateTo" name="escalateTo" placeholder="مثال: مدير العيادة، تحويل على 010…"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>الأسئلة اللي الاستقبال بيرد عليها كل يوم</legend>
+    <p class="hint">السؤال زي ما المريض بيقوله، والرد زي ما الاستقبال بيقوله بالظبط. دي أهم خانة في الاستمارة: المساعد بيرد من هنا حرفياً.</p>
+    <div class="rows" id="questionRows"></div>
+    <button type="button" class="add" data-add="question">+ ضيف سؤال</button>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="primary">طلّع الملف</button>
+    <button type="button" class="ghost" id="downloadBtn">نزّل JSON</button>
+    <button type="button" class="ghost" id="copyBtn">انسخ الملخص</button>
+    <button type="button" class="ghost" id="exampleBtn">املا مثال</button>
+    <button type="button" class="ghost" id="clearBtn">فضّي الاستمارة</button>
+  </div>
+</form>
+
+<section class="out" id="out" hidden>
+  <h2>الملف الجاهز</h2>
+  <div id="flags" class="flags" hidden></div>
+  <div class="summary" id="summary"></div>
+  <h2 style="margin-top:22px">JSON</h2>
+  <pre id="json"></pre>
+  <p class="note">الملف ده هو اللي المساعد بيقرأ منه. لو خانة ناقصة، بتيجي في قائمة النواقص فوق ومش بتتخمن.</p>
+</section>
+
+<p class="note">الاستمارة دي بتشتغل على الجهاز بس: مفيش سيرفر، مفيش حساب، ومفيش بيانات بتطلع من المتصفح غير لما تنزّل الملف بنفسك.</p>
+</main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'clinic-onboarding-v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'cls') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { n.appendChild(c); });
+    return n;
+  }
+  function field(labelText, inputEl, cls) {
+    var wrap = el('div', { cls: cls || '' });
+    var l = el('label', { text: labelText });
+    wrap.appendChild(l); wrap.appendChild(inputEl);
+    return wrap;
+  }
+  function input(ph, val, type) {
+    var i = el('input', { placeholder: ph || '' });
+    if (type) i.type = type;
+    i.value = val || '';
+    return i;
+  }
+
+  function addBranch(data) {
+    data = data || {};
+    var r = el('div', { cls: 'row b' });
+    var b1 = input('اسم الفرع', data.name); b1.setAttribute('aria-label', 'اسم الفرع');
+    var b2 = input('المنطقة', data.area); b2.setAttribute('aria-label', 'منطقة الفرع');
+    var b3 = input('من - إلى، مثال 10:00-22:00', data.hours); b3.setAttribute('aria-label', 'ساعات عمل الفرع');
+    r.appendChild(b1); r.appendChild(b2); r.appendChild(b3);
+    var d = el('button', { cls: 'del', type: 'button', text: '×', 'aria-label': 'امسح الفرع' });
+    d.onclick = function () { r.remove(); save(); };
+    r.appendChild(d);
+    $('branchRows').appendChild(r);
+  }
+  function addService(data) {
+    data = data || {};
+    var r = el('div', { cls: 'row' });
+    var s1 = input('اسم الخدمة', data.name); s1.setAttribute('aria-label', 'اسم الخدمة');
+    r.appendChild(s1);
+    var dur = el('select');
+    dur.setAttribute('aria-label', 'مدة الخدمة بالدقائق');
+    [15,20,30,45,60,90].forEach(function (m) {
+      var o = el('option', { value: String(m), text: m + ' د' });
+      if (String(data.minutes) === String(m)) o.selected = true;
+      dur.appendChild(o);
+    });
+    r.appendChild(dur);
+    var s3 = input('السعر', data.price); s3.setAttribute('aria-label', 'سعر الخدمة');
+    var s4 = input('ملاحظة', data.note); s4.setAttribute('aria-label', 'ملاحظة على الخدمة');
+    r.appendChild(s3); r.appendChild(s4);
+    var d = el('button', { cls: 'del', type: 'button', text: '×', 'aria-label': 'امسح الخدمة' });
+    d.onclick = function () { r.remove(); save(); };
+    r.appendChild(d);
+    $('serviceRows').appendChild(r);
+  }
+  function addQuestion(data) {
+    data = data || {};
+    var r = el('div', { cls: 'row q' });
+    var q1 = input('المريض بيسأل إيه؟', data.q); q1.setAttribute('aria-label', 'سؤال المريض');
+    var q2 = input('الاستقبال بيرد إيه؟', data.a); q2.setAttribute('aria-label', 'رد الاستقبال');
+    r.appendChild(q1); r.appendChild(q2);
+    var d = el('button', { cls: 'del', type: 'button', text: '×', 'aria-label': 'امسح السؤال' });
+    d.onclick = function () { r.remove(); save(); };
+    r.appendChild(d);
+    $('questionRows').appendChild(r);
+  }
+
+  document.querySelectorAll('[data-add]').forEach(function (b) {
+    b.onclick = function () {
+      var t = b.getAttribute('data-add');
+      if (t === 'branch') addBranch(); else if (t === 'service') addService(); else addQuestion();
+      save();
+    };
+  });
+
+  function readRows(container, map) {
+    return Array.prototype.map.call(container.children, function (r) {
+      var vals = Array.prototype.map.call(r.querySelectorAll('input, select'), function (i) { return i.value.trim(); });
+      return map(vals);
+    }).filter(function (o) { return Object.keys(o).some(function (k) { return o[k]; }); });
+  }
+
+  function collect() {
+    return {
+      schema: 'the5vs.clinic.v1',
+      generatedAt: new Date().toISOString(),
+      clinic: {
+        name: $('clinicName').value.trim(),
+        specialty: $('specialty').value.trim(),
+        contactName: $('contactName').value.trim(),
+        contactPhone: $('contactPhone').value.trim(),
+        currency: $('currency').value,
+        timezone: $('timezone').value
+      },
+      branches: readRows($('branchRows'), function (v) { return { name: v[0], area: v[1], hours: v[2] }; }),
+      services: readRows($('serviceRows'), function (v) { return { name: v[0], minutes: Number(v[1]), price: v[2] === '' ? null : Number(v[2]), note: v[3] }; }),
+      booking: {
+        slotMinutes: Number($('slotMinutes').value),
+        leadHours: Number($('leadHours').value),
+        cancelHours: Number($('cancelHours').value),
+        deposit: $('deposit').value === 'yes',
+        walkins: $('walkins').value === 'yes',
+        escalateTo: $('escalateTo').value.trim()
+      },
+      questions: readRows($('questionRows'), function (v) { return { q: v[0], a: v[1] }; })
+    };
+  }
+
+  function flags(d) {
+    var out = [];
+    if (!d.clinic.name) out.push('اسم العيادة فاضي.');
+    if (!d.clinic.contactPhone) out.push('رقم الموبايل فاضي، ومحتاجينه للتواصل.');
+    if (!d.branches.length) out.push('مفيش فرع واحد متسجل.');
+    if (!d.services.length) out.push('مفيش خدمة متسجلة.');
+    d.services.forEach(function (s) {
+      if (s.name && (s.price === null || isNaN(s.price))) out.push('الخدمة «' + s.name + '» من غير سعر.');
+    });
+    if (!d.questions.length) out.push('مفيش سؤال واحد مسجل، والمساعد مش هيعرف يرد من غيرهم.');
+    d.questions.forEach(function (q, i) {
+      if (q.q && !q.a) out.push('السؤال رقم ' + (i + 1) + ' من غير رد.');
+    });
+    return out;
+  }
+
+  function summary(d) {
+    var box = $('summary');
+    box.textContent = '';
+    var dl = el('dl');
+    function pair(k, v) { dl.appendChild(el('dt', { text: k })); dl.appendChild(el('dd', { text: v })); }
+    pair('العيادة', d.clinic.name || '—');
+    pair('التخصص', d.clinic.specialty || '—');
+    pair('الفروع', String(d.branches.length));
+    pair('الخدمات', d.services.length + ' خدمة، ' + d.services.filter(function (s) { return s.price !== null && !isNaN(s.price); }).length + ' بسعر');
+    pair('مدة الكشف', d.booking.slotMinutes + ' دقيقة');
+    pair('أقل مدة قبل الحجز', d.booking.leadHours + ' ساعة');
+    pair('الإلغاء قبل', d.booking.cancelHours + ' ساعة');
+    pair('أسئلة الاستقبال', String(d.questions.length));
+    pair('العملة', d.clinic.currency);
+    box.appendChild(el('h3', { text: 'الملخص' }));
+    box.appendChild(dl);
+  }
+
+  var last = null;
+  function render() {
+    var d = collect();
+    last = d;
+    var f = flags(d);
+    var box = $('flags');
+    box.textContent = '';
+    if (f.length) {
+      box.appendChild(el('strong', { text: f.length + ' خانة محتاجة انتباه:' }));
+      var ul = el('ul');
+      f.forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+      box.appendChild(ul);
+      box.hidden = false;
+    } else { box.hidden = true; }
+    summary(d);
+    $('json').textContent = JSON.stringify(d, null, 2);
+    $('out').hidden = false;
+    return d;
+  }
+
+  function save() {
+    try {
+      var d = collect();
+      d.__rows = {
+        branches: $('branchRows').children.length,
+        services: $('serviceRows').children.length,
+        questions: $('questionRows').children.length
+      };
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (!raw) { addBranch(); addService(); addQuestion(); return; }
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { addBranch(); addService(); addQuestion(); return; }
+    $('clinicName').value = (d.clinic && d.clinic.name) || '';
+    $('specialty').value = (d.clinic && d.clinic.specialty) || '';
+    $('contactName').value = (d.clinic && d.clinic.contactName) || '';
+    $('contactPhone').value = (d.clinic && d.clinic.contactPhone) || '';
+    if (d.clinic && d.clinic.currency) $('currency').value = d.clinic.currency;
+    if (d.clinic && d.clinic.timezone) $('timezone').value = d.clinic.timezone;
+    if (d.booking) {
+      $('slotMinutes').value = String(d.booking.slotMinutes || 30);
+      $('leadHours').value = d.booking.leadHours;
+      $('cancelHours').value = d.booking.cancelHours;
+      $('deposit').value = d.booking.deposit ? 'yes' : 'no';
+      $('walkins').value = d.booking.walkins ? 'yes' : 'no';
+      $('escalateTo').value = d.booking.escalateTo || '';
+    }
+    (d.branches || []).forEach(addBranch);
+    (d.services || []).forEach(addService);
+    (d.questions || []).forEach(addQuestion);
+    if (!d.branches || !d.branches.length) addBranch();
+    if (!d.services || !d.services.length) addService();
+    if (!d.questions || !d.questions.length) addQuestion();
+  }
+
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  $('f').addEventListener('input', save);
+  $('f').addEventListener('change', save);
+
+  $('downloadBtn').onclick = function () {
+    var d = render();
+    var name = (d.clinic.name || 'clinic').replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 40);
+    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name + '-clinic.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  };
+
+  $('copyBtn').onclick = function () {
+    var d = render();
+    var lines = [
+      'العيادة: ' + (d.clinic.name || '—'),
+      'الفروع: ' + d.branches.map(function (b) { return b.name + (b.hours ? ' (' + b.hours + ')' : ''); }).join(' · '),
+      'الخدمات: ' + d.services.map(function (s) { return s.name + (s.price === null ? ' (بدون سعر)' : ' ' + s.price + ' ' + d.clinic.currency); }).join(' · '),
+      'الحجز: كشف ' + d.booking.slotMinutes + ' د، حجز قبل ' + d.booking.leadHours + ' س، إلغاء قبل ' + d.booking.cancelHours + ' س',
+      'أسئلة الاستقبال: ' + d.questions.length
+    ];
+    var txt = lines.join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    $('copyBtn').textContent = 'اتنسخ';
+    setTimeout(function () { $('copyBtn').textContent = 'انسخ الملخص'; }, 1600);
+  };
+
+  $('exampleBtn').onclick = function () {
+    $('clinicName').value = 'مثال: عيادة تجريبية';
+    $('specialty').value = 'أسنان';
+    $('contactName').value = 'مثال: د. سارة';
+    $('contactPhone').value = '01000000000';
+    $('branchRows').textContent = ''; $('serviceRows').textContent = ''; $('questionRows').textContent = '';
+    addBranch({ name: 'الفرع الرئيسي', area: 'المعادي', hours: '10:00-22:00' });
+    addService({ name: 'كشف', minutes: 30, price: '', note: 'السعر بيتحدد بعد الكشف' });
+    addService({ name: 'تنظيف جير', minutes: 45, price: '', note: '' });
+    addQuestion({ q: 'بتفتحوا الجمعة؟', a: 'الجمعة مقفول، بنفتح السبت من 10 الصبح.' });
+    render(); save();
+  };
+
+  $('clearBtn').onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $('f').reset();
+    $('branchRows').textContent = ''; $('serviceRows').textContent = ''; $('questionRows').textContent = '';
+    addBranch(); addService(); addQuestion();
+    $('out').hidden = true;
+  };
+
+  load();
+  save();
+})();
+</script>
+</body>
+</html>
