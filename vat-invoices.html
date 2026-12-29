@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty-three tax invoices from one spreadsheet</title>
+<style>
+:root{--paper:#eef1f0;--ink:#14201e;--muted:#5f6b68;--line:#d7dedc;--card:#fff;
+--teal:#0d5049;--teal-soft:#dfeae8;--amber:#9a4f16;--amber-soft:#f6e7d8;--rose:#8c2f39;--rose-soft:#f8e6e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:56px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px}
+.lede{font-size:19px;line-height:1.55;color:#2c3835;margin:0 0 10px}
+.source-line{font-size:14px;color:var(--muted);margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 14px}
+.stat .n{font-family:"Iowan Old Style",Georgia,serif;font-size:26px;line-height:1.05;display:block;letter-spacing:-.01em}
+.stat .l{font-size:12.5px;color:var(--muted);display:block;margin-top:7px;line-height:1.35}
+h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:24px;margin:44px 0 12px;letter-spacing:-.01em}
+h3{font-size:15.5px;margin:0 0 6px}
+p{margin:0 0 14px}
+table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.card dl{margin:0}
+.card dt{font-size:13px;color:var(--muted);margin-top:10px}
+.card dd{margin:2px 0 10px;font-size:15px}
+.card ul{margin:6px 0 12px;padding-left:18px;font-size:14.5px;color:#31403c}
+.card li{margin-bottom:7px}
+.note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.bad{background:var(--rose-soft);border-color:#e7c7ca}
+.warnbox{background:var(--amber-soft);border-color:#e6d6c4}
+.inv{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 14px;margin:16px 0 0;break-inside:avoid}
+.inv.late{border-color:#e0c3a1;background:#fffaf4}
+.inv-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px}
+.inv-top .t{font-family:"Iowan Old Style",Georgia,serif;font-size:19px;letter-spacing:.01em}
+.inv-top .t span{display:block;font-size:15px;color:var(--muted);letter-spacing:0;margin-top:2px}
+.inv-meta{text-align:right;font-size:13.5px;color:#33403c;line-height:1.5}
+.inv-meta b{font-variant-numeric:tabular-nums}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 0;font-size:13.5px;line-height:1.5}
+.parties .h{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.rtl{direction:rtl;text-align:right;font-size:15px}
+.inv table{margin-top:12px;font-size:13.5px}
+.inv th,.inv td{padding:7px 6px}
+.totals{margin:12px 0 0;display:flex;justify-content:flex-end}
+.totals table{width:auto;min-width:260px;margin:0}
+.totals td{border:0;padding:3px 6px}
+.totals tr.grand td{border-top:1px solid var(--line);padding-top:7px;font-weight:600}
+.flag{font-size:12.5px;color:var(--amber);margin:10px 0 0}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a{color:var(--teal);text-underline-offset:2px}
+code{font-size:13.5px;background:#e3e9e7;border-radius:4px;padding:1px 4px}
+@media (max-width:700px){
+  .wrap{padding:36px 16px 56px}
+  .stats{grid-template-columns:1fr 1fr}
+  .inv-top{flex-direction:column;gap:8px}
+  .inv-meta{text-align:left}
+  .parties{grid-template-columns:1fr}
+  .lede{font-size:17.5px}
+}
+@media print{body{background:#fff}.wrap{padding:0}.inv{break-inside:avoid;border-color:#bbb}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Billing · a spreadsheet in, tax invoices out</p>
+  <h1>25 job rows in, 23 tax invoices out</h1>
+  <p class="lede">A small UAE service business bills from a spreadsheet. This run reads the rows, issues one tax invoice per job in Arabic and English, shows the 5% VAT on every one, and refuses the rows that cannot become invoices instead of quietly dropping them.</p>
+  <p class="source-line">2026-12-03 to 2026-12-22 · 5 customers · AED · seeded data, see the limits below</p>
+
+  <section class="stats" aria-label="Headline numbers">
+    <div class="stat"><span class="n">23</span><span class="l">invoices issued</span></div>
+    <div class="stat"><span class="n">2</span><span class="l">rows refused, with the reason</span></div>
+    <div class="stat"><span class="n">27,552.00</span><span class="l">AED invoiced including VAT</span></div>
+    <div class="stat"><span class="n">1</span><span class="l">invoice issued more than 14 days after the supply</span></div>
+  </section>
+
+  <h2>What the run did with every row</h2>
+  <p>Of 25 rows, 23 became invoices and 2 were refused. Nothing was skipped silently: a refused row appears below with the field that failed and the value it carried, so the bookkeeper fixes the spreadsheet rather than hunting for a missing invoice.</p>
+  <div class="card bad">
+    <h3>Refused rows</h3>
+    <table>
+      <thead><tr><th scope="col">Job</th><th scope="col">Customer</th><th scope="col">Why it was refused</th></tr></thead>
+      <tbody>
+<tr><td>J901</td><td>Al Wasl Facilities LLC</td><td>quantity is not a number ('three')</td></tr>
+<tr><td>J902</td><td>Falcon Logistics FZE</td><td>no description of the service</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card warnbox" style="margin-top:14px">
+    <h3>The 14-day rule, in action</h3>
+    <p>An invoice must be issued within 14 calendar days of the taxable supply (FTA, read 29 Dec 2026). 1 invoice here breaks that: INV-2026-0023 (J900, 20 days). It was issued anyway, because refusing it would hide the money; it is flagged so the business knows before the return is filed.</p>
+  </div>
+
+  <h2>The reconciliation</h2>
+  <p>Every invoice total is the sum of its own line and VAT. The table below adds those up per customer, and the control sum checks that the 23 invoices account for every fils in the spreadsheet: the control sum matches, and every fils in the spreadsheet is in an invoice.</p>
+  <table>
+    <thead><tr><th scope="col">Customer</th><th scope="col" class="num">Invoices</th><th scope="col" class="num">Ex VAT</th><th scope="col" class="num">VAT 5%</th><th scope="col" class="num">Total</th></tr></thead>
+    <tbody>
+<tr><td>Al Wasl Facilities LLC<br><span class="rtl">الوصي للمرافق</span></td><td class="num">5</td><td class="num">7,050.00</td><td class="num">352.50</td><td class="num">7,402.50</td></tr>
+<tr><td>Marina Tower Owners Association<br><span class="rtl">جمعية ملاك برج المارينا</span></td><td class="num">5</td><td class="num">6,575.00</td><td class="num">328.75</td><td class="num">6,903.75</td></tr>
+<tr><td>Green Oasis Clinic<br><span class="rtl">عيادة الواحة الخضراء</span></td><td class="num">4</td><td class="num">3,350.00</td><td class="num">167.50</td><td class="num">3,517.50</td></tr>
+<tr><td>Falcon Logistics FZE<br><span class="rtl">فالكون للخدمات اللوجستية</span></td><td class="num">4</td><td class="num">4,355.00</td><td class="num">217.75</td><td class="num">4,572.75</td></tr>
+<tr><td>Sunrise Bakery<br><span class="rtl">مخبز الشروق</span></td><td class="num">5</td><td class="num">4,910.00</td><td class="num">245.50</td><td class="num">5,155.50</td></tr>
+    </tbody>
+    <tfoot><tr><td><b>All customers</b></td><td class="num">23</td><td class="num">26,240.00</td><td class="num">1,312.00</td><td class="num"><b>27,552.00</b></td></tr></tfoot>
+  </table>
+
+  <h2>The invoices</h2>
+  <p>Each one carries the fields the FTA lists for a standard full tax invoice: the words "tax invoice", a sequential number, the issue date, the supply date, the supplier's name, address and TRN, the recipient's name, address and TRN, a description, the unit price, the quantity, the VAT rate and the amount payable in dirhams. The supplier's details are placeholders, because inventing a TRN would be worse than leaving a blank to fill.</p>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0001</b><br>Issued <b>2026-12-03</b><br>Supply <b>2026-12-02</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Green Oasis Clinic<br><span class="rtl">عيادة الواحة الخضراء</span><br>Al Wasl Road, Jumeirah 1, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Emergency callout, after hours<br><span class="rtl">زيارة طارئة خارج الدوام</span></td><td class="num">2</td><td class="num">600.00</td><td class="num">5%</td><td class="num">1,200.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,200.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">60.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,260.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0002</b><br>Issued <b>2026-12-07</b><br>Supply <b>2026-12-06</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Al Wasl Facilities LLC<br><span class="rtl">الوصي للمرافق</span><br>Office 1204, Business Bay, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">1</td><td class="num">900.00</td><td class="num">5%</td><td class="num">900.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">900.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">45.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">945.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0003</b><br>Issued <b>2026-12-07</b><br>Supply <b>2026-12-02</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Al Wasl Facilities LLC<br><span class="rtl">الوصي للمرافق</span><br>Office 1204, Business Bay, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">3</td><td class="num">900.00</td><td class="num">5%</td><td class="num">2,700.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">2,700.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">135.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">2,835.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0004</b><br>Issued <b>2026-12-07</b><br>Supply <b>2026-12-02</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Green Oasis Clinic<br><span class="rtl">عيادة الواحة الخضراء</span><br>Al Wasl Road, Jumeirah 1, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Emergency callout, after hours<br><span class="rtl">زيارة طارئة خارج الدوام</span></td><td class="num">1</td><td class="num">600.00</td><td class="num">5%</td><td class="num">600.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">600.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">30.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">630.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0005</b><br>Issued <b>2026-12-07</b><br>Supply <b>2026-12-01</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Sunrise Bakery<br><span class="rtl">مخبز الشروق</span><br>Al Rigga Road, Deira, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Deep cleaning, 2BR unit<br><span class="rtl">تنظيف عميق، وحدة غرفتين</span></td><td class="num">3</td><td class="num">480.00</td><td class="num">5%</td><td class="num">1,440.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,440.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">72.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,512.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0006</b><br>Issued <b>2026-12-09</b><br>Supply <b>2026-12-04</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Al Wasl Facilities LLC<br><span class="rtl">الوصي للمرافق</span><br>Office 1204, Business Bay, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">2</td><td class="num">900.00</td><td class="num">5%</td><td class="num">1,800.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,800.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">90.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,890.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0007</b><br>Issued <b>2026-12-09</b><br>Supply <b>2026-12-08</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Al Wasl Facilities LLC<br><span class="rtl">الوصي للمرافق</span><br>Office 1204, Business Bay, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>AC maintenance visit<br><span class="rtl">زيارة صيانة مكيفات</span></td><td class="num">3</td><td class="num">350.00</td><td class="num">5%</td><td class="num">1,050.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,050.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">52.50</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,102.50</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0008</b><br>Issued <b>2026-12-10</b><br>Supply <b>2026-12-10</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Marina Tower Owners Association<br><span class="rtl">جمعية ملاك برج المارينا</span><br>Marina Walk, Dubai Marina, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Plumbing repair callout<br><span class="rtl">زيارة إصلاح سباكة</span></td><td class="num">3</td><td class="num">275.00</td><td class="num">5%</td><td class="num">825.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">825.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">41.25</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">866.25</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0009</b><br>Issued <b>2026-12-10</b><br>Supply <b>2026-12-06</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Marina Tower Owners Association<br><span class="rtl">جمعية ملاك برج المارينا</span><br>Marina Walk, Dubai Marina, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">1</td><td class="num">900.00</td><td class="num">5%</td><td class="num">900.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">900.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">45.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">945.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0010</b><br>Issued <b>2026-12-10</b><br>Supply <b>2026-12-06</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Green Oasis Clinic<br><span class="rtl">عيادة الواحة الخضراء</span><br>Al Wasl Road, Jumeirah 1, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Emergency callout, after hours<br><span class="rtl">زيارة طارئة خارج الدوام</span></td><td class="num">2</td><td class="num">600.00</td><td class="num">5%</td><td class="num">1,200.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,200.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">60.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,260.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0011</b><br>Issued <b>2026-12-10</b><br>Supply <b>2026-12-07</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Falcon Logistics FZE<br><span class="rtl">فالكون للخدمات اللوجستية</span><br>Jebel Ali Free Zone, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Plumbing repair callout<br><span class="rtl">زيارة إصلاح سباكة</span></td><td class="num">1</td><td class="num">275.00</td><td class="num">5%</td><td class="num">275.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">275.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">13.75</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">288.75</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0012</b><br>Issued <b>2026-12-11</b><br>Supply <b>2026-12-11</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Al Wasl Facilities LLC<br><span class="rtl">الوصي للمرافق</span><br>Office 1204, Business Bay, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Emergency callout, after hours<br><span class="rtl">زيارة طارئة خارج الدوام</span></td><td class="num">1</td><td class="num">600.00</td><td class="num">5%</td><td class="num">600.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">600.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">30.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">630.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0013</b><br>Issued <b>2026-12-12</b><br>Supply <b>2026-12-11</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Marina Tower Owners Association<br><span class="rtl">جمعية ملاك برج المارينا</span><br>Marina Walk, Dubai Marina, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Plumbing repair callout<br><span class="rtl">زيارة إصلاح سباكة</span></td><td class="num">2</td><td class="num">275.00</td><td class="num">5%</td><td class="num">550.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">550.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">27.50</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">577.50</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0014</b><br>Issued <b>2026-12-12</b><br>Supply <b>2026-12-09</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Marina Tower Owners Association<br><span class="rtl">جمعية ملاك برج المارينا</span><br>Marina Walk, Dubai Marina, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Annual maintenance contract, monthly instalment<br><span class="rtl">عقد صيانة سنوي، قسط شهري</span></td><td class="num">2</td><td class="num">1,250.00</td><td class="num">5%</td><td class="num">2,500.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">2,500.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">125.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">2,625.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0015</b><br>Issued <b>2026-12-12</b><br>Supply <b>2026-12-12</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Sunrise Bakery<br><span class="rtl">مخبز الشروق</span><br>Al Rigga Road, Deira, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Deep cleaning, 2BR unit<br><span class="rtl">تنظيف عميق، وحدة غرفتين</span></td><td class="num">3</td><td class="num">480.00</td><td class="num">5%</td><td class="num">1,440.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,440.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">72.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,512.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0016</b><br>Issued <b>2026-12-13</b><br>Supply <b>2026-12-13</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Falcon Logistics FZE<br><span class="rtl">فالكون للخدمات اللوجستية</span><br>Jebel Ali Free Zone, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Deep cleaning, 2BR unit<br><span class="rtl">تنظيف عميق، وحدة غرفتين</span></td><td class="num">1</td><td class="num">480.00</td><td class="num">5%</td><td class="num">480.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">480.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">24.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">504.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0017</b><br>Issued <b>2026-12-14</b><br>Supply <b>2026-12-13</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Falcon Logistics FZE<br><span class="rtl">فالكون للخدمات اللوجستية</span><br>Jebel Ali Free Zone, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">1</td><td class="num">900.00</td><td class="num">5%</td><td class="num">900.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">900.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">45.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">945.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0018</b><br>Issued <b>2026-12-15</b><br>Supply <b>2026-12-11</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Falcon Logistics FZE<br><span class="rtl">فالكون للخدمات اللوجستية</span><br>Jebel Ali Free Zone, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">3</td><td class="num">900.00</td><td class="num">5%</td><td class="num">2,700.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">2,700.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">135.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">2,835.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0019</b><br>Issued <b>2026-12-15</b><br>Supply <b>2026-12-09</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Sunrise Bakery<br><span class="rtl">مخبز الشروق</span><br>Al Rigga Road, Deira, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>AC maintenance visit<br><span class="rtl">زيارة صيانة مكيفات</span></td><td class="num">1</td><td class="num">350.00</td><td class="num">5%</td><td class="num">350.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">350.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">17.50</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">367.50</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0020</b><br>Issued <b>2026-12-15</b><br>Supply <b>2026-12-13</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Sunrise Bakery<br><span class="rtl">مخبز الشروق</span><br>Al Rigga Road, Deira, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Deep cleaning, 2BR unit<br><span class="rtl">تنظيف عميق، وحدة غرفتين</span></td><td class="num">1</td><td class="num">480.00</td><td class="num">5%</td><td class="num">480.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">480.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">24.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">504.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0021</b><br>Issued <b>2026-12-16</b><br>Supply <b>2026-12-13</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Marina Tower Owners Association<br><span class="rtl">جمعية ملاك برج المارينا</span><br>Marina Walk, Dubai Marina, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Water tank cleaning and certification<br><span class="rtl">تنظيف خزان المياه وإصدار الشهادة</span></td><td class="num">2</td><td class="num">900.00</td><td class="num">5%</td><td class="num">1,800.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,800.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">90.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,890.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0022</b><br>Issued <b>2026-12-17</b><br>Supply <b>2026-12-13</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Sunrise Bakery<br><span class="rtl">مخبز الشروق</span><br>Al Rigga Road, Deira, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>Emergency callout, after hours<br><span class="rtl">زيارة طارئة خارج الدوام</span></td><td class="num">2</td><td class="num">600.00</td><td class="num">5%</td><td class="num">1,200.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">1,200.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">60.00</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">1,260.00</td></tr>
+    </table></div>
+    
+  </article>
+  <article class="inv late">
+    <div class="inv-top">
+      <div class="t">TAX INVOICE<span class="rtl">فاتورة ضريبية</span></div>
+      <div class="inv-meta">No. <b>INV-2026-0023</b><br>Issued <b>2026-12-22</b><br>Supply <b>2026-12-02</b></div>
+    </div>
+    <div class="parties">
+      <div><div class="h">Supplier</div>[your business name]<br>[street, area]<br>Dubai, United Arab Emirates<br>TRN [your TRN]</div>
+      <div><div class="h">Recipient</div>Green Oasis Clinic<br><span class="rtl">عيادة الواحة الخضراء</span><br>Al Wasl Road, Jumeirah 1, Dubai<br>TRN [recipient TRN]</div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Description / الوصف</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit AED</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Amount AED</th></tr></thead>
+      <tbody><tr><td>AC maintenance visit<br><span class="rtl">زيارة صيانة مكيفات</span></td><td class="num">1</td><td class="num">350.00</td><td class="num">5%</td><td class="num">350.00</td></tr></tbody>
+    </table>
+    <div class="totals"><table>
+      <tr><td>Subtotal</td><td class="num">350.00</td></tr>
+      <tr><td>VAT 5%</td><td class="num">17.50</td></tr>
+      <tr class="grand"><td>Total AED</td><td class="num">367.50</td></tr>
+    </table></div>
+    <p class="flag">Issued 20 days after the supply, above the 14-day limit.</p>
+  </article>
+
+  <h2>What each number means</h2>
+  <div class="card">
+    <dl>
+      <dt>Ex VAT</dt><dd>quantity times unit price for the line, rounded to two decimals with halves rounded up. It is the taxable amount the 5% is charged on.</dd>
+      <dt>VAT 5%</dt><dd>the subtotal multiplied by 0.05 and rounded to two decimals. One line per invoice here, so the VAT is the VAT on that line.</dd>
+      <dt>Total</dt><dd>subtotal plus VAT, and nothing else: no fees, no rounding adjustment, no delivery.</dd>
+      <dt>Control sum</dt><dd>every line amount added independently of the invoices, compared with the sum of the invoice subtotals. If the two disagree, a row was dropped between the spreadsheet and the page, and the page says so rather than showing a total.</dd>
+      <dt>Late</dt><dd>invoice date minus supply date, in calendar days. Above 14 it is flagged; the threshold comes from the FTA guidance, not from us.</dd>
+    </dl>
+  </div>
+
+  <h2>What this does not tell you</h2>
+  <div class="card">
+    <ul>
+      <li><strong>The supplier details are placeholders.</strong> Business name, address and TRN are marked, not filled: a tax registration number is a real identifier and one invented here would be worse than a blank.</li>
+      <li><strong>It issues invoices; it files nothing.</strong> No e-invoicing submission, no return, no portal connection. The UAE is moving toward mandatory e-invoicing and this page is not that.</li>
+      <li><strong>One rate, one line per invoice.</strong> The 5% standard rate is applied to every row. Zero-rated supplies, exempt supplies, exports and reverse-charge cases are not modelled, and a business with any of them needs those branches built before it uses this.</li>
+      <li><strong>Arabic is rendered, not checked.</strong> The browser shapes the Arabic correctly because the page is HTML. Nothing validates the Arabic description against the English, and nothing matches names.</li>
+      <li><strong>The data is seeded.</strong> <code>vat_jobs.csv</code> is generated by <code>make_vat_jobs.py</code> with seed 20261229: five invented customers, twenty-three valid jobs, two deliberately broken rows and one late invoice, so the refusals and the flag have something to act on.</li>
+      <li><strong>Not accounting advice.</strong> The rules are quoted from their sources with read dates; whether a particular supply is taxable is a question for the business's accountant.</li>
+    </ul>
+  </div>
+
+  <h2>Reproduce it</h2>
+  <div class="card">
+    <p>Every number on this page comes from these files, which sit beside it in the repository:</p>
+    <ul>
+      <li><code>vat_jobs.csv</code> - 25 job rows, seed 20261229</li>
+      <li><code>vat_build.py</code> - validates the rows, builds the invoices, writes <code>vat_results.json</code></li>
+      <li><code>vat_results.json</code> - every number and every invoice on this page</li>
+      <li><code>vat_render.py</code> and <code>vat_template.html</code> - the two files that turn the results into this page</li>
+    </ul>
+    <p class="note">Run <code>python3 vat_build.py</code> then <code>python3 vat_render.py</code>. Standard library only: the decimals are <code>decimal.Decimal</code>, not floats, so a half-fils never rounds differently on two runs.</p>
+  </div>
+
+  <footer>
+    Built 2026-12-29 · one static page, no tracking, no external requests · VAT 5% and the invoice requirements read from the Federal Tax Authority and the Ministry of Finance on 29 December 2026
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+job_id,customer_id,customer_name,customer_name_ar,customer_address,customer_trn,service_en,service_ar,quantity,unit_price_aed,supply_date,invoice_date
+J019,C005,Sunrise Bakery,مخبز الشروق,"Al Rigga Road, Deira, Dubai",[recipient TRN],AC maintenance visit,زيارة صيانة مكيفات,1,350.00,2026-12-09,2026-12-15
+J008,C002,Marina Tower Owners Association,جمعية ملاك برج المارينا,"Marina Walk, Dubai Marina, Dubai",[recipient TRN],Plumbing repair callout,زيارة إصلاح سباكة,3,275.00,2026-12-10,2026-12-10
+J901,C001,Al Wasl Facilities LLC,الوصي للمرافق,"Office 1204, Business Bay, Dubai",[recipient TRN],"Deep cleaning, 2BR unit",تنظيف عميق، وحدة غرفتين,three,480.00,2026-12-10,2026-12-12
+J004,C001,Al Wasl Facilities LLC,الوصي للمرافق,"Office 1204, Business Bay, Dubai",[recipient TRN],AC maintenance visit,زيارة صيانة مكيفات,3,350.00,2026-12-08,2026-12-09
+J018,C005,Sunrise Bakery,مخبز الشروق,"Al Rigga Road, Deira, Dubai",[recipient TRN],"Deep cleaning, 2BR unit",تنظيف عميق، وحدة غرفتين,3,480.00,2026-12-12,2026-12-12
+J006,C002,Marina Tower Owners Association,جمعية ملاك برج المارينا,"Marina Walk, Dubai Marina, Dubai",[recipient TRN],Plumbing repair callout,زيارة إصلاح سباكة,2,275.00,2026-12-11,2026-12-12
+J022,C005,Sunrise Bakery,مخبز الشروق,"Al Rigga Road, Deira, Dubai",[recipient TRN],"Deep cleaning, 2BR unit",تنظيف عميق، وحدة غرفتين,3,480.00,2026-12-01,2026-12-07
+J011,C003,Green Oasis Clinic,عيادة الواحة الخضراء,"Al Wasl Road, Jumeirah 1, Dubai",[recipient TRN],"Emergency callout, after hours",زيارة طارئة خارج الدوام,2,600.00,2026-12-02,2026-12-03
+J015,C004,Falcon Logistics FZE,فالكون للخدمات اللوجستية,"Jebel Ali Free Zone, Dubai",[recipient TRN],Plumbing repair callout,زيارة إصلاح سباكة,1,275.00,2026-12-07,2026-12-10
+J002,C001,Al Wasl Facilities LLC,الوصي للمرافق,"Office 1204, Business Bay, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,2,900.00,2026-12-04,2026-12-09
+J017,C004,Falcon Logistics FZE,فالكون للخدمات اللوجستية,"Jebel Ali Free Zone, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,1,900.00,2026-12-13,2026-12-14
+J902,C004,Falcon Logistics FZE,فالكون للخدمات اللوجستية,"Jebel Ali Free Zone, Dubai",[recipient TRN],,,1,275.00,2026-12-14,2026-12-15
+J001,C001,Al Wasl Facilities LLC,الوصي للمرافق,"Office 1204, Business Bay, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,1,900.00,2026-12-06,2026-12-07
+J021,C005,Sunrise Bakery,مخبز الشروق,"Al Rigga Road, Deira, Dubai",[recipient TRN],"Deep cleaning, 2BR unit",تنظيف عميق، وحدة غرفتين,1,480.00,2026-12-13,2026-12-15
+J900,C003,Green Oasis Clinic,عيادة الواحة الخضراء,"Al Wasl Road, Jumeirah 1, Dubai",[recipient TRN],AC maintenance visit,زيارة صيانة مكيفات,1,350.00,2026-12-02,2026-12-22
+J007,C002,Marina Tower Owners Association,جمعية ملاك برج المارينا,"Marina Walk, Dubai Marina, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,2,900.00,2026-12-13,2026-12-16
+J003,C001,Al Wasl Facilities LLC,الوصي للمرافق,"Office 1204, Business Bay, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,3,900.00,2026-12-02,2026-12-07
+J013,C003,Green Oasis Clinic,عيادة الواحة الخضراء,"Al Wasl Road, Jumeirah 1, Dubai",[recipient TRN],"Emergency callout, after hours",زيارة طارئة خارج الدوام,2,600.00,2026-12-06,2026-12-10
+J012,C003,Green Oasis Clinic,عيادة الواحة الخضراء,"Al Wasl Road, Jumeirah 1, Dubai",[recipient TRN],"Emergency callout, after hours",زيارة طارئة خارج الدوام,1,600.00,2026-12-02,2026-12-07
+J014,C004,Falcon Logistics FZE,فالكون للخدمات اللوجستية,"Jebel Ali Free Zone, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,3,900.00,2026-12-11,2026-12-15
+J020,C005,Sunrise Bakery,مخبز الشروق,"Al Rigga Road, Deira, Dubai",[recipient TRN],"Emergency callout, after hours",زيارة طارئة خارج الدوام,2,600.00,2026-12-13,2026-12-17
+J016,C004,Falcon Logistics FZE,فالكون للخدمات اللوجستية,"Jebel Ali Free Zone, Dubai",[recipient TRN],"Deep cleaning, 2BR unit",تنظيف عميق، وحدة غرفتين,1,480.00,2026-12-13,2026-12-13
+J009,C002,Marina Tower Owners Association,جمعية ملاك برج المارينا,"Marina Walk, Dubai Marina, Dubai",[recipient TRN],Water tank cleaning and certification,تنظيف خزان المياه وإصدار الشهادة,1,900.00,2026-12-06,2026-12-10
+J005,C001,Al Wasl Facilities LLC,الوصي للمرافق,"Office 1204, Business Bay, Dubai",[recipient TRN],"Emergency callout, after hours",زيارة طارئة خارج الدوام,1,600.00,2026-12-11,2026-12-11
+J010,C002,Marina Tower Owners Association,جمعية ملاك برج المارينا,"Marina Walk, Dubai Marina, Dubai",[recipient TRN],"Annual maintenance contract, monthly instalment",عقد صيانة سنوي، قسط شهري,2,1250.00,2026-12-09,2026-12-12
